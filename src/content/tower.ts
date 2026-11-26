@@ -1,3 +1,5 @@
+import type { SceneId } from "../three/scenes/types";
+
 export type FloorId =
   | "coroa"
   | "residencia"
@@ -20,6 +22,8 @@ export type Floor = {
   study: boolean;
   tone: FloorTone;
   video?: string;
+  /** Cena 3D que o botão "Explorar em 3D" abre neste ambiente. */
+  scene?: SceneId;
 };
 
 export const brand = {
@@ -41,8 +45,9 @@ export const floors: Floor[] = [
     id: "coroa",
     name: "Torre",
     from: 0,
-    to: 0.16,
+    to: 0.14,
     tone: "wind",
+    scene: "torre",
     study: true,
     video: "/film/fachada2.mp4",
     image: "/brand/poster-fachada.jpg",
@@ -52,8 +57,8 @@ export const floors: Floor[] = [
   {
     id: "terreo",
     name: "Entrada",
-    from: 0.16,
-    to: 0.33,
+    from: 0.14,
+    to: 0.28,
     tone: "lobby",
     study: true,
     video: "/film/entrada2.mp4",
@@ -64,19 +69,20 @@ export const floors: Floor[] = [
   {
     id: "residencia",
     name: "Residências",
-    from: 0.33,
-    to: 0.5,
+    from: 0.28,
+    to: 0.52,
     tone: "room",
     study: true,
-    video: "/film/sala2.mp4",
-    image: "/brand/poster-sala.jpg",
-    imageAlt: "Sala da residência.",
-    text: "A sala.",
+    scene: "apartamento",
+    video: "/film/residencia.mp4",
+    image: "/brand/poster-residencia.jpg",
+    imageAlt: "Sala e jantar da residência de 3 quartos, com a varanda ao fundo.",
+    text: "A sala, a varanda e a suíte.",
   },
   {
     id: "lazer",
     name: "Lazer",
-    from: 0.5,
+    from: 0.52,
     to: 0.67,
     tone: "water",
     study: true,
@@ -92,9 +98,10 @@ export const floors: Floor[] = [
     to: 0.84,
     tone: "hush",
     study: true,
-    video: "/film/reuniao2.mp4",
-    image: "/brand/poster-reuniao.jpg",
-    imageAlt: "Sala de reuniões.",
+    scene: "escritorio",
+    video: "/film/reuniao-e1.mp4",
+    image: "/brand/poster-reuniao-e1.jpg",
+    imageAlt: "Recepção do escritório e sala de reuniões envidraçada.",
     text: "A sala de reuniões.",
   },
   {
@@ -104,9 +111,10 @@ export const floors: Floor[] = [
     to: 1,
     tone: "dry",
     study: true,
-    video: "/film/garagem2.mp4",
-    image: "/brand/poster-garagem.jpg",
-    imageAlt: "Garagem.",
+    scene: "garagem",
+    video: "/film/garagem-g1.mp4",
+    image: "/brand/poster-garagem-g1.jpg",
+    imageAlt: "Garagem com três carros e parede de exposição iluminada.",
     text: "A garagem.",
   },
 ];

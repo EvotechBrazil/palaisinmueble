@@ -1,0 +1,9 @@
+# O site é gerado por "vite build" a partir de index.html, src/ e public/.
+# Originais de vídeo, documentos e ferramentas não vão para a Vercel.
+images/
+docs/
+output/
+graphify-out/
+server/
+references/
+.playwright-mcp/

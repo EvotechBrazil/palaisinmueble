@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from "react";
 import { brand, type Floor } from "../content/tower";
+import type { SceneId } from "../three/scenes/types";
 
 type DescentProps = {
   progress: number;
@@ -7,10 +8,11 @@ type DescentProps = {
   floors: Floor[];
   reduced: boolean;
   onSeek: (progress: number) => void;
-  stageRef: RefObject<HTMLElement | null>;
+  stageRef: RefObject<HTMLDivElement | null>;
+  onExplore?: (scene: SceneId, trigger: HTMLButtonElement) => void;
 };
 
-export function Descent({ progress, floor, floors, reduced, onSeek, stageRef }: DescentProps) {
+export function Descent({ progress, floor, floors, reduced, onSeek, stageRef, onExplore }: DescentProps) {
   if (reduced) {
     return (
       <div className="stage stage-static" ref={stageRef}>
@@ -54,6 +56,16 @@ export function Descent({ progress, floor, floors, reduced, onSeek, stageRef }: 
       <p className="visually-hidden" aria-live="polite">
         {floor.name}
       </p>
+      {floor.scene && onExplore ? (
+        <button
+          type="button"
+          className="explore-button"
+          onClick={(event) => onExplore(floor.scene as SceneId, event.currentTarget)}
+        >
+          Explorar em 3D
+          <span>{floor.name}</span>
+        </button>
+      ) : null}
       <div className="meter" aria-hidden="true">
         <span />
       </div>
