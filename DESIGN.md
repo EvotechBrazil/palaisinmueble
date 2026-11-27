@@ -75,4 +75,4 @@ O som começa mudo. O botão Som liga um ambiente que muda com a altura. Não h�
 
 ## Pedido
 
-O formulário envia `POST /api/apresentacao`. O servidor grava uma linha em `server/data/apresentacoes.jsonl` e devolve só o identificador.
+O formulário envia `POST /api/apresentacao`. Na Vercel, cada pedido fica em `apresentacoes/` no armazenamento privado `palais-pedidos`. No Mac, o servidor grava em `server/data/apresentacoes.jsonl`. O formulário recebe o protocolo e a data após a gravação.

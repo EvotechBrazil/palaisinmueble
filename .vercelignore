@@ -4,7 +4,7 @@ images/
 docs/
 output/
 graphify-out/
-server/
+server/data/
 references/
 .playwright-mcp/
 .env*

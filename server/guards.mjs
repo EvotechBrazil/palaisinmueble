@@ -6,16 +6,6 @@ const maxBytes = 8000;
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^[+\d(][\d\s().-]*$/;
 
-export function securityHeaders(res) {
-  res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Referrer-Policy", "no-referrer");
-  res.setHeader("Cache-Control", "no-store");
-}
-
-export function clientIp(req) {
-  return req.socket?.remoteAddress || "local";
-}
-
 export function rateLimit(ip) {
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((time) => now - time < windowMs);
