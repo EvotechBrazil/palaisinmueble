@@ -20,8 +20,7 @@ Os valores são componentes HSL, usados como `hsl(var(--nome))`.
 
 ## Tipo
 
-Títulos: Bodoni Moda, até 6rem, tracking -0.03em.
-Texto: Hanken Grotesk.
+A página principal e as visitas usam Montserrat variável, hospedada no site. O título de abertura usa Bold (700). Os títulos de seção usam SemiBold (600), com espaçamento de −0,02 em. Subtítulos, menus, botões e rótulos usam Medium (500), com SemiBold para a seleção ativa. Parágrafos e campos usam Regular (400).
 
 ## Troca do desenho
 

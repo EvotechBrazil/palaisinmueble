@@ -1,3 +1,5 @@
+@import "./typography.css";
+
 :root {
   --night: 30 12% 5%;
   --raise: 32 12% 9%;
@@ -8,11 +10,9 @@
   --ink: 30 22% 8%;
   --line: 36 10% 22%;
   --fault: 12 42% 72%;
-  --display: Roboto, "Avenir Next", sans-serif;
-  --body: Roboto, "Avenir Next", sans-serif;
   color: hsl(var(--silver));
   background: hsl(var(--night));
-  font-family: var(--body);
+  font-family: var(--font-family);
   font-size: 18px;
   line-height: 1.5;
 }
@@ -55,7 +55,7 @@ body::after {
 
 img { max-width: 100%; }
 
-button, input, textarea { font: inherit; color: inherit; }
+button, input, textarea { font-family: inherit; font-size: inherit; line-height: inherit; color: inherit; }
 
 ::selection {
   background: hsl(var(--gold));
@@ -257,7 +257,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .veil p {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-size: clamp(1.8rem, 3vw, 3rem);
   letter-spacing: 0.04em;
   line-height: 0.95;
@@ -283,10 +283,11 @@ button, input, textarea { font: inherit; color: inherit; }
 .opening h1,
 .opening-static h1 {
   margin: 0;
-  font-family: var(--display);
-  font-weight: 500;
-  font-size: clamp(3.2rem, 6vw, 6rem);
-  letter-spacing: 0.04em;
+  font-family: var(--font-family);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: clamp(2.25rem, 6vw, 6rem);
+  letter-spacing: -.02em;
   line-height: 0.88;
   color: hsl(var(--silver));
 }
@@ -325,10 +326,10 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .plate h2 {
   margin: 0 0 0.7rem;
-  font-family: var(--display);
-  font-weight: 500;
+  font-family: var(--font-family);
+  font-weight: 600;
   font-size: clamp(2rem, 3vw, 3.2rem);
-  letter-spacing: 0.04em;
+  letter-spacing: -.02em;
   line-height: 0.95;
 }
 
@@ -384,7 +385,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .location h2,
 .request h2 {
   margin: 0 0 1.2rem;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: clamp(2.4rem, 5vw, 4.5rem);
   letter-spacing: 0.04em;
@@ -408,7 +409,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .places h3 {
   margin: 0 0 0.4rem;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: 1.7rem;
 }
@@ -488,7 +489,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .interiors-head h2 {
   margin: 0 0 1rem;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: clamp(2.4rem, 5vw, 4.6rem);
   letter-spacing: 0.02em;
@@ -564,7 +565,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .tour-top h3 {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: clamp(1.4rem, 2.6vw, 2.2rem);
   letter-spacing: 0.03em;
@@ -621,7 +622,7 @@ button, input, textarea { font: inherit; color: inherit; }
   width: min(42rem, 86vw);
   margin: 0;
   text-align: center;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-size: clamp(1.2rem, 2.2vw, 1.9rem);
   line-height: 1.25;
   color: hsl(var(--silver));
@@ -678,7 +679,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .plan-info h3 {
   margin: 1.6rem 0 1.2rem;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: 1.6rem;
 }
@@ -834,7 +835,7 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .explorer-top h2 {
   margin: 0;
-  font-family: var(--display);
+  font-family: var(--font-family);
   font-weight: 500;
   font-size: clamp(1.3rem, 2.4vw, 2rem);
   letter-spacing: 0.04em;
@@ -983,8 +984,6 @@ button, input, textarea { font: inherit; color: inherit; }
 
 /* Abertura da torre e catálogo das visitas */
 :root {
-  --display: "Bodoni Moda", Georgia, serif;
-  --body: "Hanken Grotesk", Arial, sans-serif;
   --paper: #f4f1e9;
   --forest: #283a31;
 }
@@ -1002,7 +1001,7 @@ body::before, body::after { display: none; }
 .site-header nav a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .signature { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
 .signature img { width: 39px; height: 39px; object-fit: cover; border-radius: 50%; }
-.signature span { font: 500 27px/1 var(--display); letter-spacing: .03em; }
+.signature span { font: 600 27px/1 var(--font-family); letter-spacing: .03em; }
 .site-header .sound { min-height: 36px; }
 .descent-track { height: 680vh; }
 .stage-film { background: #1a1e19; }
@@ -1016,11 +1015,12 @@ body::before, body::after { display: none; }
 .tower-opening p, .visit-heading p, .city-heading p { margin: 0 0 1.1rem; font-size: .7rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 .tower-opening p { color: #e1d6bf; }
 .tower-opening p span { margin: 0 .5em; color: #a9936c; }
-.tower-opening h1 { margin: 0; font: 500 clamp(72px,8vw,142px)/.94 var(--display); letter-spacing: -.065em; color: #f6f0df; }
+.tower-opening h1 { margin: 0; text-transform: uppercase; font: 700 clamp(66px,7.4vw,132px)/.98 var(--font-family); letter-spacing: -.02em; color: #f6f0df; }
 .tower-opening h1 em { font: inherit; color: #cfb98e; }
+.cover-actions a, .film-link, .visit-action, .explore-button { font-weight: 500; letter-spacing: .025em; }
 .film-link, .visit-action { display: inline-flex; align-items: center; justify-content: space-between; gap: 1.4rem; text-decoration: none; font-size: .85rem; }
 .film-link { color: #f6f0df; padding: 10px 0; margin-top: clamp(24px,4.5vh,60px); border-bottom: 1px solid #b5a584; }
-.film-link span, .visit-action span { font: 1.2rem/1 Arial,sans-serif; }
+.film-link span, .visit-action span { font: 1.2rem/1 var(--font-family); }
 .stage-film .floor-nav {
   top: auto; bottom: clamp(22px,4vh,50px); left: clamp(26px,6vw,110px); right: 14rem;
   transform: none; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 6px clamp(12px,2vw,34px);
@@ -1029,16 +1029,16 @@ body::before, body::after { display: none; }
 .floor-nav button[aria-current="true"] { color: #e7caa0; border-color: currentColor; }
 .explore-button { background: #f0eadb; color: #22281e; text-decoration: none; bottom: 4vh; right: 4vw; letter-spacing: .05em; }
 .visit-gallery { background: var(--paper); color: var(--forest); padding: clamp(52px,7vw,120px) clamp(22px,6vw,110px); }
-.visit-heading h2, .city-heading h2, .request h2 { margin: 0; font: 500 clamp(50px,6.5vw,108px)/1.02 var(--display); letter-spacing: -.055em; }
+.visit-heading h2, .city-heading h2, .request h2 { margin: 0; font: 600 clamp(36px,6.1vw,100px)/1.06 var(--font-family); letter-spacing: -.02em; }
 .visit-heading p, .city-heading p { color: #596454; }
 .visit-tabs, .visit-views { display: flex; flex-wrap: wrap; gap: 4px clamp(16px,2.6vw,42px); }
 .visit-tabs { margin: clamp(25px,3vw,48px) 0 24px; border-bottom: 1px solid #c6c9bc; }
 .visit-tabs button, .visit-views button, .tour-rooms button {
   background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 10px 0;
-  color: inherit; cursor: pointer; font: inherit;
+  color: inherit; cursor: pointer; font-family: inherit; font-weight: 500;
 }
 .visit-tabs button { font-size: 1rem; }
-.visit-tabs button[aria-pressed="true"], .visit-views button[aria-pressed="true"] { border-bottom-color: currentColor; font-weight: 500; }
+.visit-tabs button[aria-pressed="true"], .visit-views button[aria-pressed="true"] { border-bottom-color: currentColor; font-weight: 600; }
 .visit-gallery :focus-visible { outline-color: #4e674d; }
 .visit-spread { display: grid; grid-template-columns: minmax(0,1.75fr) minmax(245px,.8fr); gap: clamp(24px,5vw,95px); }
 .visit-spread figure { margin: 0; }
@@ -1047,7 +1047,7 @@ body::before, body::after { display: none; }
 .visit-views { margin-top: .3rem; color: #465146; }
 .visit-views button { font-size: .83rem; }
 .visit-copy { align-self: center; padding-bottom: 2rem; }
-.visit-copy h3 { margin: 0; font: 500 clamp(32px,3.4vw,62px)/1.08 var(--display); letter-spacing: -.035em; }
+.visit-copy h3 { margin: 0; font: 500 clamp(32px,3.4vw,62px)/1.08 var(--font-family); letter-spacing: -.02em; }
 .visit-copy p { max-width: 35ch; margin: 1.2rem 0 1.6rem; }
 .visit-action { padding: .8rem 1.05rem; color: #fffdf7; background: var(--forest); border: 0; cursor: pointer; }
 .visit-action:hover { background: #3c5545; }
@@ -1061,7 +1061,7 @@ dialog.plan-panel { width: 100%; max-width: none; height: 100%; max-height: none
 .location img { grid-column: 2; grid-row: span 2; }
 .location .places { grid-column: 1; margin: 0; gap: .4rem; grid-template-columns: 1fr; justify-items: stretch; }
 .places article { padding: .5rem 0; border-top: 1px solid #adb1a4; }
-.places h3 { text-transform: none; font: 500 1rem/1.3 var(--body); color: var(--forest); letter-spacing: 0; }
+.places h3 { text-transform: none; font: 500 1rem/1.3 var(--font-family); color: var(--forest); letter-spacing: 0; }
 .places p { font-size: .85rem; color: #495448; }
 #pedido { background: #1d2922; padding: clamp(54px,8vw,130px) 8vw; }
 .request { margin: auto; }
@@ -1132,7 +1132,7 @@ dialog.explorer-modal { inset: 0; width: 100%; max-width: none; height: 100%; ma
 .image-dialog { color: #f4f1e9; background: #1e2720; padding: 0; border: 0; width: fit-content; max-width: 96vw; max-height: 94dvh; }
 .image-dialog::backdrop { background: #131811d9; }
 .image-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding: 9px 15px; }
-.image-toolbar h3 { margin: 0; font: 500 1.05rem var(--display); }
+.image-toolbar h3 { margin: 0; font: 500 1.05rem var(--font-family); }
 .image-toolbar button { border: 1px solid #aaa99c; background: transparent; padding: 4px 10px; cursor: pointer; }
 .image-dialog img { display: block; width: auto; max-width: 96vw; height: auto; max-height: calc(94dvh - 55px); object-fit: contain; }
 .tour-stage::after { z-index: 1; }
@@ -1148,7 +1148,7 @@ dialog.explorer-modal { inset: 0; width: 100%; max-width: none; height: 100%; ma
 .mobile-cover::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg,#111a13f7 0%,#181d1888 34%,transparent 66%); }
 .mobile-cover-copy { padding: 5rem max(22px,5vw) 1.8rem; }
 .mobile-cover-copy p { margin: 0 0 .5rem; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
-.mobile-cover-copy h1 { margin: 0 0 1.1rem; font: 500 clamp(48px,13vw,86px)/1 var(--display); letter-spacing: -.06em; }
+.mobile-cover-copy h1 { margin: 0 0 1.1rem; text-transform: uppercase; font: 700 clamp(32px,10.6vw,80px)/1 var(--font-family); letter-spacing: -.02em; }
 .mobile-cover-copy em { color: #ddc798; font-style: normal; }
 .cover-actions { display: flex; gap: 5px 16px; flex-wrap: wrap; }
 .cover-actions a { display: inline-flex; gap: .55em; align-items: center; min-height: 44px; font-size: .86rem; color: inherit; text-decoration: underline; text-underline-offset: .24em; }
@@ -1173,13 +1173,13 @@ dialog.explorer-modal { inset: 0; width: 100%; max-width: none; height: 100%; ma
   .image-toolbar button, .enlarge { min-height: 44px; }
 }
 
-.image-toolbar h3 small { margin-inline-start: .45rem; font: .78rem var(--body); white-space: nowrap; color: #d7cebc; }
+.image-toolbar h3 small { margin-inline-start: .45rem; font: .78rem var(--font-family); white-space: nowrap; color: #d7cebc; }
 .image-slide { position: relative; }
 .image-slide img { margin-inline: auto; touch-action: pan-y pinch-zoom; }
 .image-slide button {
   position: absolute; top: 50%; transform: translateY(-50%);
   width: 46px; height: 46px; border-radius: 50%; border: 1px solid #f2ead6aa;
-  background: #1e2720dc; color: #fffaf0; font: 32px/1 Georgia,serif; cursor: pointer;
+  background: #1e2720dc; color: #fffaf0; font: 32px/1 var(--font-family); cursor: pointer;
 }
 .photo-prev { left: 8px; }
 .photo-next { right: 8px; }
