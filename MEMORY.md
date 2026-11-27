@@ -6,6 +6,8 @@ A versão do site com Montserrat corresponde ao commit `48c4749`. A Vercel publi
 
 A página inicial, a residência e a visita à torre foram verificadas no Chrome em quatro larguras (320, 390, 768 e 1440 px). Os títulos e controles couberam na tela. As três páginas carregaram o mesmo arquivo local da Montserrat. A definição compartilhada fica em `src/styles/typography.css`.
 
+A abertura carrega primeiro a imagem da fachada. No computador, a rolagem inicia os filmes dos capítulos. No celular, o visitante pode abrir os ambientes diretamente pela capa.
+
 ## Decisões para os próximos trabalhos
 
 - O empreendimento se chama **Palais Tower**, em Ciudad del Este. A fachada de referência tem esse nome nos dois letreiros. A cozinha e a residência aprovadas servem de referência para escala, materiais, iluminação e acabamento.

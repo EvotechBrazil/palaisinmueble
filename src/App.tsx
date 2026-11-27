@@ -1,6 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { floorAt, floors } from "./content/tower";
 import { useCompactNavigation } from "./shell/useCompactNavigation";
 import { Descent } from "./components/Descent";
@@ -8,38 +6,21 @@ import { Interiors } from "./components/Interiors";
 import { LocationBand } from "./components/LocationBand";
 import { RequestForm } from "./components/RequestForm";
 import { SiteHeader } from "./components/SiteHeader";
-import { SmoothScroll, useLenis } from "./shell/SmoothScroll";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function App() {
-  return (
-    <SmoothScroll>
-      <Film />
-    </SmoothScroll>
-  );
-}
-
-function Film() {
   const trackRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
-  const pending = useRef(0);
-  const floorId = useRef(floors[0].id);
   const compact = useCompactNavigation();
-  const lenis = useLenis();
   const [reduced, setReduced] = useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [progress, setProgress] = useState(0);
-  const [floor, setFloor] = useState(floors[0]);
+  const [filmVisible, setFilmVisible] = useState(true);
+  const floor = floorAt(progress);
   useEffect(() => {
     const section = document.getElementById(window.location.hash.slice(1));
     if (!section) return;
-    const frame = requestAnimationFrame(() => {
-      if (lenis) { lenis.resize(); lenis.scrollTo(section, { immediate: true }); }
-      else section.scrollIntoView();
-    });
+    const frame = requestAnimationFrame(() => section.scrollIntoView({ behavior: "instant" }));
     return () => cancelAnimationFrame(frame);
-  }, [lenis]);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -54,32 +35,25 @@ function Film() {
     const track = trackRef.current;
     if (!track) return;
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: track,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: 0.7,
-        onUpdate: (self) => {
-          pending.current = self.progress;
-          if (frame.current) return;
-          frame.current = window.requestAnimationFrame(() => {
-            frame.current = 0;
-            const value = pending.current;
-            const next = floorAt(value);
-            setProgress(value);
-            if (next.id !== floorId.current) {
-              floorId.current = next.id;
-              setFloor(next);
-            }
-          });
-        },
-      });
-    }, track);
-
+    let frame = 0;
+    function update() {
+      frame = 0;
+      if (!track) return;
+      const rect = track.getBoundingClientRect();
+      const range = Math.max(1, rect.height - window.innerHeight);
+      setFilmVisible(rect.bottom > window.innerHeight * 0.25 && rect.top < window.innerHeight);
+      setProgress(Math.max(0, Math.min(1, -rect.top / range)));
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      if (frame.current) window.cancelAnimationFrame(frame.current);
-      ctx.revert();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [compact, reduced]);
 
@@ -87,8 +61,7 @@ function Film() {
     const track = trackRef.current;
     if (!track) return;
     const top = track.offsetTop + target * Math.max(0, track.offsetHeight - window.innerHeight);
-    if (lenis && !reduced) lenis.scrollTo(top);
-    else window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
   }
 
   return (
@@ -98,7 +71,7 @@ function Film() {
         <section id="topo" className={compact ? "mobile-cover" : "descent-track"} ref={trackRef}>
           {compact ? (
             <>
-              <img className="mobile-cover-photo" src="/brand/fachada-mobile.webp" alt="Fachada da Palais Tower ao entardecer" fetchPriority="high" width="800" height="1067" />
+              <img className="mobile-cover-photo" src="/brand/fachada-mobile.webp" srcSet="/brand/fachada-mobile-480.webp 480w, /brand/fachada-mobile.webp 800w" sizes="100vw" alt="Fachada da Palais Tower ao entardecer" fetchPriority="high" width="800" height="1067" />
               <div className="mobile-cover-copy">
                 <p>Ciudad del Este · Paraguai</p>
                 <h1>Palais <em>Tower</em></h1>
@@ -109,6 +82,7 @@ function Film() {
               </div>
             </>
           ) : <Descent
+            visible={filmVisible}
             progress={progress}
             floor={floor}
             floors={floors}

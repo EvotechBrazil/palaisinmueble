@@ -3,6 +3,7 @@ import { useEffect, useRef, type RefObject } from "react";
 import { brand, type Floor } from "../content/tower";
 
 type DescentProps = {
+  visible: boolean;
   progress: number;
   floor: Floor;
   floors: Floor[];
@@ -11,7 +12,7 @@ type DescentProps = {
   stageRef: RefObject<HTMLDivElement | null>;
 };
 
-export function Descent({ progress, floor, floors, reduced, onSeek, stageRef }: DescentProps) {
+export function Descent({ visible, progress, floor, floors, reduced, onSeek, stageRef }: DescentProps) {
   if (reduced) {
     return (
       <div className="stage stage-static" ref={stageRef}>
@@ -50,7 +51,8 @@ export function Descent({ progress, floor, floors, reduced, onSeek, stageRef }: 
           ))}
       </nav>
       <div className="shaft">
-        <FilmStack progress={progress} floors={floors} />
+        {visible ? <FilmStack progress={progress} floors={floors} /> :
+          <img className="facade" src={floor.image} alt={floor.imageAlt} loading="lazy" />}
       </div>
       {floor.id === "coroa" ? (
         <div className="tower-opening">
@@ -89,49 +91,40 @@ function layerAlpha(progress: number, item: Floor, index: number, total: number)
 }
 
 function FilmStack({ progress, floors }: { progress: number; floors: Floor[] }) {
-  const refs = useRef<Record<string, HTMLVideoElement | null>>({});
-  const found = floors.findIndex((item) => progress >= item.from && progress < item.to);
-  const current = found === -1 ? floors.length - 1 : found;
-
-  useEffect(() => {
-    const listeners = new AbortController();
-    floors.forEach((item, index) => {
-      if (!item.video) return;
-      const video = refs.current[item.video];
-      if (!video || layerAlpha(progress, item, index, floors.length) <= 0.01) return;
-      const span = Math.max(0.001, item.to - item.from);
-      const local = Math.min(1, Math.max(0, (progress - item.from) / span));
-      const seek = () => {
-        if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-        const next = Math.min(video.duration - 0.04, Math.max(0, local * video.duration));
-        if (Math.abs(video.currentTime - next) > 0.03) video.currentTime = next;
-      };
-      if (video.readyState >= 2) seek();
-      else video.addEventListener("loadeddata", seek, { once: true, signal: listeners.signal });
-    });
-    return () => listeners.abort();
-  }, [floors, progress]);
+  if (progress === 0) {
+    return <img className="facade" src={floors[0].image} alt={floors[0].imageAlt} fetchPriority="high" />;
+  }
 
   return (
     <>
       {floors.map((item, index) =>
-        item.video ? (
-          <video
-            key={item.video}
-            ref={(node) => {
-              refs.current[item.video as string] = node;
-            }}
-            className="facade film-layer"
-            src={item.video}
-            muted
-            playsInline
-            preload={index === current || (index === current + 1 && item.from - progress < 0.045) ? "auto" : "none"}
-            poster={item.image}
-            style={{ opacity: layerAlpha(progress, item, index, floors.length) }}
-          />
+        item.video && progress >= item.from - 0.05 && progress <= item.to + 0.04 ? (
+          <FilmLayer key={item.id} floor={item} src={item.video}
+            position={Math.max(0, Math.min(1, (progress - item.from) / (item.to - item.from)))}
+            opacity={layerAlpha(progress, item, index, floors.length)} />
         ) : null,
       )}
     </>
+  );
+}
+
+function FilmLayer({ floor, src, position, opacity }: {
+  floor: Floor; src: string; position: number; opacity: number;
+}) {
+  const ref = useRef<HTMLVideoElement>(null);
+
+  function seek() {
+    const video = ref.current;
+    if (!video || video.seeking || video.readyState < 2 || !Number.isFinite(video.duration)) return;
+    const target = Math.max(0, Math.min(video.duration - 0.04, position * video.duration));
+    if (Math.abs(video.currentTime - target) > 0.03) video.currentTime = target;
+  }
+
+  // Se a rolagem avançar durante a decodificação, seeked aplica a posição mais recente.
+  useEffect(seek, [position]);
+  return (
+    <video ref={ref} className="facade film-layer" src={src} muted playsInline preload="auto"
+      poster={floor.image} style={{ opacity }} onLoadedData={seek} onSeeked={seek} />
   );
 }
 
@@ -151,7 +144,7 @@ function Plate({
       {floor.scene && <a href={enderecoDaVisita(floor.scene)}>Visitar {floor.name}</a>}
       {hideFigure ? null : (
         <figure>
-          <img src={floor.image} alt={floor.imageAlt} />
+          <img src={floor.image} alt={floor.imageAlt} loading={floor.from === 0 ? "eager" : "lazy"} />
           {floor.study ? <figcaption>Estudo de apresentação</figcaption> : null}
         </figure>
       )}

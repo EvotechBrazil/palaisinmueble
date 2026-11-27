@@ -36,7 +36,7 @@ export function Interiors() {
         <div className="visit-spread">
           <figure>
             {image.video ? <video key={image.video} controls playsInline muted preload="metadata" poster={image.imagem} aria-label={image.descricao} src={image.video} /> :
-              <img key={image.imagem} src={image.imagem} alt={image.descricao} loading="lazy" className={image.nome.includes("Planta") ? "contain" : undefined} />}
+              <img key={image.imagem} src={image.imagem} alt={image.descricao} loading="lazy" fetchPriority="low" className={image.nome.includes("Planta") ? "contain" : undefined} />}
             {!image.video ? <button className="enlarge" type="button" onClick={() => lightbox.current?.showModal()} aria-label={`Ampliar vista: ${image.nome}`}>Ampliar <span aria-hidden="true">⤢</span></button> : null}
             <figcaption className="visit-views" aria-label="Vistas disponíveis">
               {visit.vistas.map((v, n) => <button key={v.nome} type="button" aria-pressed={n === view} onClick={() => setView(n)}>{v.nome}</button>)}
@@ -51,7 +51,7 @@ export function Interiors() {
           </div>
         </div>
       </div>
-      <dialog className="image-dialog" ref={lightbox} aria-labelledby="large-view" data-lenis-prevent
+      <dialog className="image-dialog" ref={lightbox} aria-labelledby="large-view"
         onKeyDown={event => {
           if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
           event.preventDefault();

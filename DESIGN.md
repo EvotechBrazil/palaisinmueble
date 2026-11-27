@@ -27,6 +27,8 @@ A página principal e as visitas usam Montserrat variável, hospedada no site. O
 As vistas ficam em `public/brand/`. Os caminhos ficam em `src/content/tower.ts`.
 Quando o desenho final chegar, substitua o arquivo e, se quiser, apague a legenda de estudo no dado daquele pavimento (`study: false`).
 
+No computador, a abertura mostra primeiro o pôster da fachada. A rolagem nativa carrega os filmes do capítulo visível e da transição seguinte. No celular, a capa seleciona uma imagem de 480 ou 800 pixels conforme a tela.
+
 Cada ambiente do scroll comanda um vídeo em `public/film/`. Os caminhos ficam em `src/content/tower.ts`.
 
 | Ambiente | Vídeo | Origem |
