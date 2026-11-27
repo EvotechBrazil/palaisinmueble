@@ -151,6 +151,8 @@ function Tour({ item }: { item: Interior }) {
 
 function PlanPanel({ item, onClose }: { item: Interior; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const [focus, setFocus] = useState<number | null>(null);
+  const focusArea = focus === null ? null : item.rooms[focus].area;
   const lenis = useLenis();
   useEffect(() => {
     lenis?.stop();
@@ -175,7 +177,7 @@ function PlanPanel({ item, onClose }: { item: Interior; onClose: () => void }) {
     <div className="plan-panel" role="dialog" aria-modal="true" aria-label={`Planta: ${item.title}`}>
       <div className="plan-view">
         <Suspense fallback={<p className="plan-loading">Montando a planta…</p>}>
-          <PlanView scene={item.scene} />
+          <PlanView scene={item.scene} focus={focusArea} />
         </Suspense>
       </div>
       <aside className="plan-info">
@@ -184,9 +186,24 @@ function PlanPanel({ item, onClose }: { item: Interior; onClose: () => void }) {
         </button>
         <h3>{item.title}</h3>
         <h4>{interiorsCopy.roomsTitle}</h4>
+        <p className="plan-hint">{interiorsCopy.roomsHint}</p>
         <ul>
-          {item.rooms.map((room) => (
-            <li key={room}>{room}</li>
+          <li>
+            <button type="button" className="plan-room" aria-pressed={focus === null} onClick={() => setFocus(null)}>
+              {interiorsCopy.wholePlan}
+            </button>
+          </li>
+          {item.rooms.map((room, index) => (
+            <li key={room.name}>
+              <button
+                type="button"
+                className="plan-room"
+                aria-pressed={focus === index}
+                onClick={() => setFocus(focus === index ? null : index)}
+              >
+                {room.name}
+              </button>
+            </li>
           ))}
         </ul>
         <p className="interiors-note">{interiorsCopy.note}</p>

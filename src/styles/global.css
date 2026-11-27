@@ -697,13 +697,42 @@ button, input, textarea { font: inherit; color: inherit; }
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 0.55rem;
+  gap: 0;
 }
 
 .plan-info li {
-  padding-bottom: 0.55rem;
   border-bottom: 1px solid hsl(var(--line));
   font-size: 0.92rem;
+}
+
+.plan-hint {
+  margin: 0 0 0.8rem;
+  color: hsl(var(--stone));
+  font-size: 0.82rem;
+}
+
+.plan-room {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.6rem 0.55rem;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+
+.plan-room:hover { color: hsl(var(--gold)); }
+
+.plan-room:focus-visible { outline: 1px solid hsl(var(--gold)); outline-offset: 2px; }
+
+.plan-room[aria-pressed="true"] {
+  border-left-color: hsl(var(--gold));
+  background: hsl(var(--gold) / 0.08);
+  color: hsl(var(--gold));
 }
 
 @media (max-width: 960px) {

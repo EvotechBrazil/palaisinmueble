@@ -4,12 +4,15 @@ import type { SceneId } from "../three/scenes/types";
 
 export type TourStep = { t: number; room: string; line: string };
 
+/** Ambiente da planta. area = [x0, z0, x1, z1] em metros da cena 3D. */
+export type PlanRoom = { name: string; area: [number, number, number, number] };
+
 export type Interior = {
   scene: SceneId;
   title: string;
   /** Altura da rolagem do tour, em vh. */
   length: number;
-  rooms: string[];
+  rooms: PlanRoom[];
   steps: TourStep[];
   /** Abertura em vídeo (Grok), invertida para terminar no mesmo quadro da maquete 3D. */
   intro?: { video: string; poster: string; share: number };
@@ -23,6 +26,8 @@ export const interiorsCopy = {
   plan: "Ver planta e detalhes",
   close: "Fechar",
   roomsTitle: "Ambientes",
+  roomsHint: "Toque num ambiente para ver na planta.",
+  wholePlan: "Planta inteira",
 };
 
 export const interiors: Interior[] = [
@@ -31,7 +36,15 @@ export const interiors: Interior[] = [
     title: "Residência de 3 quartos",
     length: 900,
     intro: { video: "/film/planta3d-apartamento.mp4", poster: "/brand/poster-planta3d-apartamento.jpg", share: 0.16 },
-    rooms: ["Sala de estar e jantar", "Varanda", "Cozinha com ilha", "Suíte com banheiro", "Quarto 1", "Quarto 2", "Banheiro social"],
+    rooms: [
+      { name: "Sala de estar e jantar", area: [8.6, 0, 12.2, 7.6] },
+      { name: "Varanda", area: [8.6, -1.9, 12.2, -0.2] },
+      { name: "Cozinha com ilha", area: [3.8, 4.2, 9.2, 8.6] },
+      { name: "Suíte com banheiro", area: [0, 0, 3.6, 6.8] },
+      { name: "Quarto 1", area: [3.6, 0, 6.1, 4.2] },
+      { name: "Quarto 2", area: [6.1, 0, 8.6, 4.2] },
+      { name: "Banheiro social", area: [2.0, 5.4, 3.8, 7.4] },
+    ],
     steps: [
       { t: 0, room: "Planta", line: "Três quartos, uma suíte, sala integrada e varanda." },
       { t: 0.2, room: "Entrada", line: "A porta abre direto para a sala." },
@@ -47,7 +60,15 @@ export const interiors: Interior[] = [
     scene: "escritorio",
     title: "Escritório e sala de reunião",
     length: 520,
-    rooms: ["Recepção e espera", "Área de trabalho com oito estações", "Sala de reunião para oito pessoas", "Sala executiva", "Copa", "Banheiro", "Depósito"],
+    rooms: [
+      { name: "Recepção e espera", area: [2.4, 3.4, 6.4, 7.2] },
+      { name: "Área de trabalho com oito estações", area: [2.4, 0, 6.4, 3.4] },
+      { name: "Sala de reunião para oito pessoas", area: [6.4, 0, 9.6, 3.4] },
+      { name: "Sala executiva", area: [6.4, 3.4, 9.6, 7.2] },
+      { name: "Copa", area: [0, 0, 2.4, 2.8] },
+      { name: "Banheiro", area: [0, 2.8, 2.4, 4.8] },
+      { name: "Depósito", area: [0, 4.8, 2.4, 7.2] },
+    ],
     steps: [
       { t: 0, room: "Planta", line: "Recepção, área de trabalho, sala de reunião e sala executiva." },
       { t: 0.18, room: "Recepção", line: "A recepção em mármore recebe na chegada." },
@@ -60,7 +81,14 @@ export const interiors: Interior[] = [
     scene: "garagem",
     title: "Garagem de três vagas",
     length: 460,
-    rooms: ["Três vagas", "Parede de exposição iluminada", "Bancada de oficina", "Armários", "Canto de apoio com poltrona", "Nicho de utilidades"],
+    rooms: [
+      { name: "Três vagas", area: [1.5, 0.5, 9.5, 6.2] },
+      { name: "Parede de exposição iluminada", area: [1.5, 0, 9.5, 1.4] },
+      { name: "Bancada de oficina", area: [0, 1.0, 1.8, 5.2] },
+      { name: "Armários", area: [9.6, 0.8, 11, 5.4] },
+      { name: "Canto de apoio com poltrona", area: [9.0, 6.2, 11, 7.6] },
+      { name: "Nicho de utilidades", area: [0, 6.0, 2.0, 7.6] },
+    ],
     steps: [
       { t: 0, room: "Planta", line: "Três vagas, parede de exposição e bancada de oficina." },
       { t: 0.22, room: "Vagas", line: "Três vagas lado a lado, com luz linear no teto." },
