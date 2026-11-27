@@ -988,6 +988,14 @@ button, input, textarea { font-family: inherit; font-size: inherit; line-height:
   --forest: #283a31;
 }
 body::before, body::after { display: none; }
+.initial-cover { display: block; position: relative; height: 100vh; background: #1a1e19; }
+.initial-cover img { position: absolute; inset: 0 0 0 auto; width: 60%; height: 100%; object-fit: cover; object-position: center 44%; }
+@media (max-width: 760px), (pointer: coarse) and (max-width: 1024px) {
+  .initial-cover { height: clamp(410px, 88svh, 800px); }
+  .initial-cover img { width: 100%; object-position: 50% 40%; }
+  .initial-cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#111a13f7 0%,#181d1888 34%,transparent 66%); }
+}
+
 .site-header {
   height: 68px;
   padding: 0 clamp(18px, 4vw, 76px);

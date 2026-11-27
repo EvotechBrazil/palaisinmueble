@@ -92,7 +92,12 @@ function layerAlpha(progress: number, item: Floor, index: number, total: number)
 
 function FilmStack({ progress, floors }: { progress: number; floors: Floor[] }) {
   if (progress === 0) {
-    return <img className="facade" src={floors[0].image} alt={floors[0].imageAlt} fetchPriority="high" />;
+    return (
+      <picture>
+        <source type="image/avif" srcSet="/brand/capa-desktop.avif" />
+        <img className="facade" src={floors[0].image} alt={floors[0].imageAlt} fetchPriority="high" />
+      </picture>
+    );
   }
 
   return (

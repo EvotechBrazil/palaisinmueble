@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Palais Tower</title>
-    <link rel="preload" href="/brand/poster-fachada.jpg" as="image" fetchpriority="high" media="(min-width: 761px) and (pointer: fine), (min-width: 1025px)" />
+    <link rel="preload" href="/brand/capa-desktop.avif" as="image" type="image/avif" fetchpriority="high" media="(min-width: 761px) and (pointer: fine), (min-width: 1025px)" />
     <link rel="preload" href="/brand/fachada-mobile.webp" imagesrcset="/brand/fachada-mobile-480.webp 480w, /brand/fachada-mobile.webp 800w" imagesizes="100vw" as="image" fetchpriority="high" media="(max-width: 760px), (pointer: coarse) and (max-width: 1024px)" />
     <link rel="icon" href="/brand/assinatura.webp" />
     <meta
@@ -14,7 +14,11 @@
     <meta name="theme-color" content="#100e0c" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><picture class="initial-cover" aria-hidden="true">
+      <source media="(max-width: 760px), (pointer: coarse) and (max-width: 1024px)" srcset="/brand/fachada-mobile-480.webp 480w, /brand/fachada-mobile.webp 800w" sizes="100vw" />
+      <source type="image/avif" srcset="/brand/capa-desktop.avif" />
+      <img src="/brand/poster-fachada.jpg" alt="" fetchpriority="high" />
+    </picture></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
