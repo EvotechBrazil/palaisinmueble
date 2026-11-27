@@ -9,7 +9,6 @@ export type FloorId =
   | "terreo"
   | "ponte";
 
-export type FloorTone = "wind" | "room" | "water" | "hush" | "dry" | "lobby";
 
 export type Floor = {
   id: FloorId;
@@ -20,7 +19,6 @@ export type Floor = {
   image: string;
   imageAlt: string;
   study: boolean;
-  tone: FloorTone;
   video?: string;
   /** Cena 3D que o botão "Explorar em 3D" abre neste ambiente. */
   scene?: SceneId;
@@ -46,7 +44,6 @@ export const floors: Floor[] = [
     name: "Torre",
     from: 0,
     to: 0.14,
-    tone: "wind",
     scene: "torre",
     study: true,
     video: "/film/fachada2.mp4",
@@ -60,7 +57,6 @@ export const floors: Floor[] = [
     name: "Entrada",
     from: 0.14,
     to: 0.28,
-    tone: "lobby",
     study: true,
     video: "/film/entrada2.mp4",
     image: "/brand/poster-entrada.jpg",
@@ -72,7 +68,6 @@ export const floors: Floor[] = [
     name: "Residências",
     from: 0.28,
     to: 0.52,
-    tone: "room",
     study: true,
     scene: "apartamento",
     video: "/film/residencia.mp4",
@@ -86,7 +81,6 @@ export const floors: Floor[] = [
     name: "Lazer",
     from: 0.52,
     to: 0.67,
-    tone: "water",
     study: true,
     video: "/film/lazer2.mp4",
     image: "/brand/poster-lazer.jpg",
@@ -98,7 +92,6 @@ export const floors: Floor[] = [
     name: "Reuniões",
     from: 0.67,
     to: 0.84,
-    tone: "hush",
     study: true,
     scene: "escritorio",
     video: "/film/reuniao-e1.mp4",
@@ -111,7 +104,6 @@ export const floors: Floor[] = [
     name: "Garagem",
     from: 0.84,
     to: 1,
-    tone: "dry",
     study: true,
     scene: "garagem",
     video: "/film/garagem-g1.mp4",

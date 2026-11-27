@@ -71,7 +71,7 @@ O filme de abertura mantém os seis capítulos e a navegação direta entre eles
 
 ## Som
 
-O som começa mudo. O botão Som liga um ambiente que muda com a altura. Não há arquivo de áudio.
+O botão Música toca ou pausa “Luz na varanda”, bossa nova instrumental original para violões de náilon, contrabaixo e piano elétrico. A faixa começa em silêncio e só carrega quando o visitante pede. A partitura editável fica em `audio/palais-bossa.mid`; a gravação do site fica em `public/audio/luz-na-varanda.mp3`.
 
 ## Pedido
 
