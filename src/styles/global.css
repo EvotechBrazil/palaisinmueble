@@ -1172,3 +1172,14 @@ dialog.explorer-modal { inset: 0; width: 100%; max-width: none; height: 100%; ma
   .visit-action { min-height: 44px; }
   .image-toolbar button, .enlarge { min-height: 44px; }
 }
+
+.image-toolbar h3 small { margin-inline-start: .45rem; font: .78rem var(--body); white-space: nowrap; color: #d7cebc; }
+.image-slide { position: relative; }
+.image-slide img { margin-inline: auto; touch-action: pan-y pinch-zoom; }
+.image-slide button {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 46px; height: 46px; border-radius: 50%; border: 1px solid #f2ead6aa;
+  background: #1e2720dc; color: #fffaf0; font: 32px/1 Georgia,serif; cursor: pointer;
+}
+.photo-prev { left: 8px; }
+.photo-next { right: 8px; }

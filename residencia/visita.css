@@ -29,3 +29,7 @@ dialog{border:0;padding:0;background:#242e27;color:#faf9f4;width:min(1120px,96vw
   #walk .help { margin: 0; padding: 0 14px max(10px,env(safe-area-inset-bottom)); }
   #walk .bar { padding-top: max(8px,env(safe-area-inset-top)); }
 }
+
+#stage { background-position: center; background-size: cover; }
+#stage:has(#loading:not([hidden])) canvas { visibility: hidden; }
+#stage #loading:not([hidden]) { inset: auto 12px 12px auto; padding: 7px 12px; border-radius: 2px; background: #20281deb; color: #fff; }

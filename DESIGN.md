@@ -55,7 +55,7 @@ O pôster `poster-fachada.jpg` mostra o nome PALAIS TOWER nos dois letreiros e s
 
 ## As plantas em 3D
 
-A galeria em `/#plantas` reúne residência, escritório, garagem, entrada e lazer. Os títulos, as legendas, as vistas e os filmes ficam em `src/content/visitas.ts`. As imagens continuam disponíveis em navegadores com movimento reduzido ou sem WebGL.
+A galeria em `/#plantas` reúne residência, escritório, garagem, entrada, lazer e torre. Na foto ampliada, o visitante usa os botões laterais, as setas do teclado ou um gesto horizontal no celular para percorrer as fotos do ambiente. Os títulos, as legendas, as vistas e os filmes ficam em `src/content/visitas.ts`. As imagens continuam disponíveis em navegadores com movimento reduzido ou sem WebGL.
 
 A residência aprovada abre em `/residencia/`. A página alterna entre a perspectiva de acabamento, o corte do modelo e a planta interativa. Os seis pontos ligam entrada, cozinha, jantar, suíte, estar e varanda. A visita baixa o modelo GLB e a iluminação HDR quando o visitante escolhe percorrer o imóvel. O original editável está na pasta vizinha `Palais - estudo residencial/modelo/Residência.blend`.
 
@@ -63,7 +63,7 @@ O hall, o lazer, o escritório e a garagem abrem páginas próprias em `/visita/
 
 A orientação de percurso veio do acervo local `mestres-ai`, no projeto `imob IA` do SSD. As principais referências foram o guia Site de 10K e o prompt de site 3D do guia Site de 30K. A perspectiva de acabamento é identificada separadamente das vistas geradas do modelo.
 
-As poltronas, as ferramentas de oficina, as plantas, os materiais e os mapas de iluminação usam recursos CC0 da [Poly Haven](https://polyhaven.com/license). A garagem reúne a Ferrari 458 Italia de vicent091036, o Range Rover Sport 2018 de diw3d e o Porsche 911 Carrera 4S de Lionsharp Studios. Os créditos e as condições da adaptação ficam na própria visita.
+As poltronas, as ferramentas de oficina, as plantas, os materiais e os mapas de iluminação usam recursos CC0 da [Poly Haven](https://polyhaven.com/license). A iluminação exterior usa o céu [Kloppenheim 06 (Pure Sky)](https://polyhaven.com/a/kloppenheim_06_puresky). Na garagem, os reflexos vêm de uma captura panorâmica do próprio modelo Blender. A garagem reúne a Ferrari 458 Italia de vicent091036, o Range Rover Sport 2018 de diw3d e o Porsche 911 Carrera 4S de Lionsharp Studios. Os créditos e as condições da adaptação ficam na própria visita.
 
 ## Explorar em 3D
 

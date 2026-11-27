@@ -119,10 +119,10 @@
       [49, 9]
     ],
     "stops": [
-      ["geral", "Vista geral", "A fachada vista da quadra, com as arcadas, as sacadas e o coroamento.", [49, -109, 33], [0, 0, 41], 31],
+      ["geral", "Vista geral", "A fachada vista da quadra, com as arcadas, as sacadas e o coroamento.", [33, -76, 3.1], [0, 0, 35], 22],
       ["rua", "Da rua", "A calçada conduz ao acesso principal.", [9, -34, 2.1], [0, -7, 12], 23],
       ["arcos", "Arcos", "Os frisos de bronze acompanham os arcos em pedra diante do lobby envidraçado.", [-10, -23, 3], [0, -10.5, 7.4], 25],
-      ["coroamento", "Coroamento", "As últimas sacadas terminam sob as faixas iluminadas da cobertura.", [24, -39, 89], [0, 0, 77], 31]
+      ["coroamento", "Coroamento", "As últimas sacadas terminam sob as faixas iluminadas da cobertura.", [22, -34, 54], [0, 0, 75], 34]
     ],
     "waypoints": [
       [2.4, [-18, -38, 22], [0, -4, 26]],

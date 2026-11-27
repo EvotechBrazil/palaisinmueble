@@ -14,7 +14,7 @@ def mobile_name(path):
     return path.with_stem(path.stem + "-mobile")
 
 
-def mobile_glb(path):
+def resize_glb(path, destination, edge, quality):
     raw = path.read_bytes()
     json_size = struct.unpack_from("<I", raw, 12)[0]
     scene = json.loads(raw[20:20 + json_size])
@@ -29,14 +29,14 @@ def mobile_glb(path):
         chunk = binary[start:start + view["byteLength"]]
         if image:
             with Image.open(io.BytesIO(chunk)) as texture:
-                texture.thumbnail((512, 512), Image.Resampling.LANCZOS)
+                texture.thumbnail((edge, edge), Image.Resampling.LANCZOS)
                 rgba = texture.convert("RGBA")
                 encoded = io.BytesIO()
                 if rgba.getchannel("A").getextrema()[0] < 255:
                     rgba.save(encoded, "PNG", optimize=True)
                     image["mimeType"] = "image/png"
                 else:
-                    rgba.convert("RGB").save(encoded, "JPEG", quality=86, subsampling=0)
+                    rgba.convert("RGB").save(encoded, "JPEG", quality=quality, subsampling=0)
                     image["mimeType"] = "image/jpeg"
                 chunk = encoded.getvalue()
         view.update(byteOffset=len(output), byteLength=len(chunk))
@@ -52,7 +52,7 @@ def mobile_glb(path):
     metadata = json.dumps(scene, ensure_ascii=False, separators=(",", ":")).encode()
     metadata += b" " * (-len(metadata) % 4)
     header = struct.pack("<4sIII4s", b"glTF", 2, 28 + len(metadata) + len(output), len(metadata), b"JSON")
-    mobile_name(path).write_bytes(header + metadata + struct.pack("<I4s", len(output), b"BIN\0") + output)
+    destination.write_bytes(header + metadata + struct.pack("<I4s", len(output), b"BIN\0") + output)
 
 
 def mobile_light(path):
@@ -66,6 +66,6 @@ def mobile_light(path):
 
 if __name__ == "__main__":
     for model in [STUDIES / "residencia/residencia.glb", *STUDIES.glob("visitas/*/modelo.glb")]:
-        mobile_glb(model)
-    for hdr in ["residencia/entorno.hdr", "residencia/horizonte.hdr", "residencia/reflexo-cozinha.hdr", "visitas/torre/ceu.hdr"]:
+        resize_glb(model, mobile_name(model), 512, 86)
+    for hdr in ["residencia/entorno.hdr", "residencia/horizonte.hdr", "residencia/reflexo-cozinha.hdr", "visitas/torre/ceu.hdr", "visitas/garagem/reflexos.hdr"]:
         mobile_light(STUDIES / hdr)

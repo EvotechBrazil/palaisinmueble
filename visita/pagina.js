@@ -35,11 +35,15 @@ if (!Object.hasOwn(ambientes, id)) {
     ];
   });
   const nodes = room.stops.map((s, i) => [i, s[3], s[4]]).concat(room.waypoints).sort((a, b) => a[0] - b[0]);
+  const garage = id === 'garagem';
+  const sky = exterior ? prefix + '/ceu.hdr' : garage ? prefix + '/reflexos.hdr' : '/estudos/residencia/entorno.hdr';
   const data = {
     ...Object.fromEntries(stops.map(([key]) => [key, prefix + '/' + key + '.jpg'])),
     planta: prefix + '/planta.jpg', corte: prefix + (exterior ? '/geral.jpg' : '/corte.jpg'), concept: room.reference,
-    model: prefix + '/modelo.glb', exterior, sky: exterior ? prefix + '/ceu.hdr' : '/estudos/residencia/entorno.hdr',
-    horizon: exterior ? prefix + '/ceu.hdr' : '/estudos/residencia/horizonte.hdr', reflexo: '/estudos/residencia/reflexo-cozinha.hdr',
+    model: prefix + '/modelo.glb', exterior, garage, sky,
+    contactShadow: garage ? prefix + '/sombra.webp' : undefined,
+    horizon: exterior || garage ? sky : '/estudos/residencia/horizonte.hdr',
+    reflexo: exterior || garage ? sky : '/estudos/residencia/reflexo-cozinha.hdr',
     nodes, lenses: room.stops.map(s => s[5]), lights: room.lights, lightHeight: room.lightHeight, door: room.door,
     center: [width / 2, 0, depth / 2], label: room.title
   };

@@ -52,6 +52,8 @@ export function montarPagina(data, stops, { initial, planView }) {
   dialog.addEventListener('close', () => opener?.focus({preventScroll:true}));
   async function openWalk(event) {
     opener = event.currentTarget;
+    const stage = $('stage');
+    stage.style.backgroundImage = 'url(' + JSON.stringify(data[stops[selected][0]]) + ')';
     dialog.showModal();
     $('current').textContent = stops[selected][1];
     if (!preparar) {

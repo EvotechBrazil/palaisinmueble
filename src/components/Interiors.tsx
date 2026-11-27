@@ -8,8 +8,14 @@ export function Interiors() {
   });
   const [view, setView] = useState(0);
   const lightbox = useRef<HTMLDialogElement>(null);
+  const touchStart = useRef<{x: number; y: number} | null>(null);
   const visit = visitas[index];
   const image = visit.vistas[view];
+  const photos = visit.vistas.map((item, n) => item.video ? -1 : n).filter(n => n >= 0);
+  const photoNumber = photos.indexOf(view);
+  function step(direction: number) {
+    setView(current => photos[(photos.indexOf(current) + direction + photos.length) % photos.length]);
+  }
   const select = (next: number) => {
     setIndex(next);
     setView(0);
@@ -45,9 +51,36 @@ export function Interiors() {
           </div>
         </div>
       </div>
-      <dialog className="image-dialog" ref={lightbox} aria-labelledby="large-view" data-lenis-prevent>
-        <div className="image-toolbar"><h3 id="large-view">{visit.nome} · {image.nome}</h3><button type="button" onClick={() => lightbox.current?.close()}>Fechar</button></div>
-        <img src={image.imagem} alt={image.descricao} loading="lazy" />
+      <dialog className="image-dialog" ref={lightbox} aria-labelledby="large-view" data-lenis-prevent
+        onKeyDown={event => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          step(event.key === "ArrowLeft" ? -1 : 1);
+        }}>
+        <div className="image-toolbar">
+          <h3 id="large-view" aria-live="polite">{visit.nome} · {image.nome} <small>{photoNumber + 1} / {photos.length}</small></h3>
+          <button type="button" onClick={() => lightbox.current?.close()}>Fechar</button>
+        </div>
+        <div className="image-slide">
+          <img src={image.imagem} alt={image.descricao} loading="lazy"
+            onTouchStart={event => {
+              const t = event.touches[0];
+              touchStart.current = event.touches.length === 1 ? {x: t.clientX, y: t.clientY} : null;
+            }}
+            onTouchCancel={() => { touchStart.current = null; }}
+            onTouchEnd={event => {
+              const start = touchStart.current;
+              touchStart.current = null;
+              if (!start || event.touches.length) return;
+              const dx = event.changedTouches[0].clientX - start.x;
+              const dy = event.changedTouches[0].clientY - start.y;
+              if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+            }} />
+          {photos.length > 1 && <>
+            <button type="button" className="photo-prev" aria-label="Foto anterior" onClick={() => step(-1)}>‹</button>
+            <button type="button" className="photo-next" aria-label="Próxima foto" onClick={() => step(1)}>›</button>
+          </>}
+        </div>
       </dialog>
     </section>
   );

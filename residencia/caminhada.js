@@ -98,25 +98,38 @@ export function prepararVisita(data, stops, pick) {
    const asset = path => compact ? path.replace(/\.(glb|hdr)$/, '-mobile.$1') : path;
    const hdrLoader=new HDRLoader();
    const sky=hdrLoader.loadAsync(asset(data.sky));
-   const [hdr,horizon,interior,result]=await Promise.all([
-    sky,data.horizon===data.sky ? sky : hdrLoader.loadAsync(asset(data.horizon)),data.exterior ? sky : hdrLoader.loadAsync(asset(data.reflexo)),
+   const [hdr,horizon,interior,result,contact]=await Promise.all([
+    sky,data.horizon===data.sky ? sky : hdrLoader.loadAsync(asset(data.horizon)),data.reflexo===data.sky ? sky : hdrLoader.loadAsync(asset(data.reflexo)),
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(asset(data.model), event=>{
      if(event.lengthComputable) $('loading').textContent='Carregando o modelo · '+Math.round(event.loaded/event.total*100)+'%';
-    })
+    }),
+    data.contactShadow ? new THREE.TextureLoader().loadAsync(data.contactShadow) : null
    ]);
    hdr.mapping=THREE.EquirectangularReflectionMapping;horizon.mapping=THREE.EquirectangularReflectionMapping;
    interior.mapping=THREE.EquirectangularReflectionMapping;
    scene.background=horizon;scene.environment=hdr;
-   scene.environmentIntensity=data.exterior ? .87 : .48;scene.backgroundIntensity=data.exterior ? .89 : .73;
+   scene.environmentIntensity=data.garage ? 1.05 : data.exterior ? .65 : .48;
+   scene.backgroundIntensity=data.exterior ? .78 : .73;
+   if (data.exterior) scene.fog=new THREE.FogExp2(0xc0b3a9,.0026);
+   if (contact) {
+     const floorShadow=new THREE.Mesh(new THREE.PlaneGeometry(10,7),
+       new THREE.MeshBasicMaterial({map:contact,transparent:true,depthWrite:false,toneMapped:false}));
+     floorShadow.rotation.x=-Math.PI/2;
+     floorShadow.position.set(5.5,.016,3.12);
+     floorShadow.renderOrder=1;
+     scene.add(floorShadow);
+   }
    renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-   scene.add(new THREE.HemisphereLight(0xfff0d9,0x857763,.65));
+   if (!data.door) {renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;}
+   scene.add(new THREE.HemisphereLight(0xfff0d9,0x857763,data.garage ? .14 : data.exterior ? .30 : .65));
    const sun=new THREE.DirectionalLight(0xffe5b6,1.55);sun.position.set(1,13,-23);sun.target.position.fromArray(data.center ?? [7,0,-5]);sun.castShadow=true;
-   if (data.exterior) {sun.position.set(-67,112,85);sun.target.position.set(0,32,0);}
+   if (data.exterior) {sun.position.set(42,27,68);sun.target.position.set(0,10,0);sun.color.set(0xffcc99);}
+   if (data.garage) {sun.position.set(4,2.8,8);sun.target.position.set(5.5,.3,3.1);sun.intensity=.60;sun.color.set(0xfffaf3);}
 
    Object.assign(sun.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:.1,far:55});if(data.exterior) Object.assign(sun.shadow.camera,{left:-54,right:54,top:58,bottom:-58,far:250});const shadowSize=compact ? 1024 : 2048;sun.shadow.mapSize.set(shadowSize,shadowSize);sun.shadow.normalBias=.015;
    scene.add(sun,sun.target);
    for(const [x,y,p] of (data.lights ?? [[9.6,5,11],[10.8,2.45,13],[3,8,9],[10.2,8,11],[8,1.2,9]])){
-    const l=new THREE.PointLight(0xffe0b5,p,data.lightHeight ? 16 : 8);l.position.set(x,data.lightHeight ?? 2.53,data.nodes ? y : -y);scene.add(l);
+    const l=new THREE.PointLight(data.garage ? 0xfff6e9 : 0xffe0b5,data.garage ? p*.42 : p,data.lightHeight ? 16 : 8);l.position.set(x,data.lightHeight ?? 2.53,data.nodes ? y : -y);scene.add(l);
    }
 
    result.scene.traverse(o=>{if(o.isMesh){o.receiveShadow=true;o.castShadow=!o.material?.transparent;
