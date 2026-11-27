@@ -8,6 +8,6 @@ Marca entregue: logo circular, prata e ouro, com a linha “INMUEBLE DELUXXU”.
 
 A fachada entregue é um estudo visual: torre com varandas, luz quente no coroamento, pódio de arcos, palmeiras, anoitecer. O desenho final substitui as imagens.
 
-O que a página mostra, a pedido: descida do coroamento ao térreo, residências, lazer, reuniões e garagem, com som ligado à rolagem.
+A página percorre a torre do coroamento ao térreo e dá acesso a seis ambientes. O visitante pode iniciar ou pausar a bossa nova instrumental pelo botão Música.
 
 Não há preço, metragens, número de unidades, prazo nem depoimentos confirmados. A página não inventa esses dados.

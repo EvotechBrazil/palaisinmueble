@@ -12,3 +12,7 @@ Se existir `graphify-out/graph.json` na raiz do repo, use o grafo de conheciment
 - Arquivos modificados em `graphify-out/` são esperados; não são motivo para ignorar o grafo.
 - Ao delegar exploração de código a subagentes, inclua esta regra no prompt deles.
 <!-- graphify-global:end -->
+
+## Retomada do Palais Tower
+
+Leia [MEMORY.md](MEMORY.md) para identificar a versão publicada, as decisões aprovadas e os testes mais recentes ali registrados. Os detalhes de implementação e os caminhos dos materiais ficam em [DESIGN.md](DESIGN.md).
