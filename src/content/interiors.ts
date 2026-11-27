@@ -32,6 +32,35 @@ export const interiorsCopy = {
 
 export const interiors: Interior[] = [
   {
+    scene: "entrada", title: "Hall de entrada", length: 380,
+    rooms: [
+      { name: "Portal", area: [3.6, 13.3, 6.4, 15] },
+      { name: "Galeria de arcos", area: [3.2, 3.5, 6.4, 13] },
+      { name: "Recepção", area: [6.4, 4.8, 9.7, 6.8] },
+      { name: "Sala de espera", area: [0.8, 3.4, 2.6, 7.1] },
+    ],
+    steps: [
+      { t: 0, room: "Portal", line: "As portas de vidro se abrem na chegada." },
+      { t: .32, room: "Galeria", line: "Os arcos acompanham o eixo do hall." },
+      { t: .66, room: "Recepção", line: "O balcão de pedra tem um tampo de nogueira." },
+      { t: .95, room: "Espera", line: "As poltronas ficam junto à luz da janela." },
+    ],
+  },
+  {
+    scene: "lazer", title: "Salão de lazer", length: 390,
+    rooms: [
+      { name: "Piscina", area: [2.4, 2.1, 7.6, 12.9] },
+      { name: "Área de repouso", area: [.3, 2.75, 2.1, 7.8] },
+      { name: "Galeria junto à água", area: [7.7, 2, 9.8, 12.8] },
+    ],
+    steps: [
+      { t: 0, room: "Entrada", line: "Da porta, a vista atravessa o salão." },
+      { t: .32, room: "Piscina", line: "A luz das janelas se reflete na água." },
+      { t: .66, room: "Repouso", line: "As poltronas acompanham a borda de pedra." },
+      { t: .95, room: "Galeria", line: "Deste lado, os arcos enquadram a piscina inteira." },
+    ],
+  },
+  {
     scene: "apartamento",
     title: "Residência de 3 quartos",
     length: 900,

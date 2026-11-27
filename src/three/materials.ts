@@ -1,6 +1,6 @@
 import * as THREE from "three";
 
-// Texturas geradas em canvas: nenhuma imagem externa entra na cena.
+// As superfícies usam imagens locais e texturas geradas em canvas.
 // As caixas usam UV em metros (ver kit.tsx), então "repeat" define quantos
 // metros cada textura cobre: repeat 0.5 = a textura ocupa 2 m.
 
@@ -168,8 +168,19 @@ export function palette() {
 
 function build() {
   const oak = canvasTexture(1024, woodPlanks([33, 42, 62], 3), [0.5, 0.5]);
-  const walnut = canvasTexture(512, woodPlanks([24, 38, 30], 5), [1, 1]);
-  const marbleWhite = canvasTexture(1024, marble("#efeae2", "#8a8178", 13), [0.6, 0.6]);
+  const loader = new THREE.TextureLoader();
+  function surface(name: string, repeat: number, color = true) {
+    const map = loader.load(`/estudos/materiais/${name}.webp`);
+    map.wrapS = map.wrapT = THREE.RepeatWrapping;
+    map.repeat.setScalar(repeat);
+    map.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    map.anisotropy = 4;
+    return map;
+  }
+  const walnut = surface("nogueira", 0.85);
+  const veneer = surface("carvalho", 0.8);
+  const weave = surface("tecido", 3, false);
+  const marbleWhite = surface("pedra", 0.45);
   const travertine = canvasTexture(1024, marble("#ddd0bb", "#a89880", 21), [0.25, 0.25]);
   const bathTiles = canvasTexture(512, tiles("#d8d2c8", "#b9b1a5", 6), [0.5, 0.5]);
   const garageFloor = canvasTexture(512, tiles("#b3b0aa", "#96938d", 4), [0.3, 0.3]);
@@ -186,7 +197,7 @@ function build() {
     floorOak: std({ map: oak, roughness: 0.42 }),
     walnut: std({ map: walnut, roughness: 0.5 }),
     oak: std({ color: "#b8875a", roughness: 0.55 }),
-    oakLight: std({ color: "#cfa77a", roughness: 0.6 }),
+    oakLight: std({ map: veneer, roughness: 0.48 }),
     paint: std({ color: "#ece6dc", roughness: 0.92 }),
     paintWarm: std({ color: "#e4d9c8", roughness: 0.9 }),
     ceiling: std({ color: "#f1ece4", roughness: 0.95 }),
@@ -202,7 +213,7 @@ function build() {
     garageFloor: std({ map: garageFloor, roughness: 0.22, metalness: 0.05 }),
     slats: std({ map: woodSlats, roughness: 0.55 }),
     linen: std({ color: "#e8e1d4", roughness: 0.98 }),
-    linenWarm: std({ color: "#d9cdb8", roughness: 0.98 }),
+    linenWarm: std({ color: "#d9cdb8", normalMap: weave, normalScale: new THREE.Vector2(0.24, 0.24), roughness: 0.91 }),
     sage: std({ color: "#7f8c6a", roughness: 0.95 }),
     dusty: std({ color: "#9fb0bf", roughness: 0.95 }),
     terracotta: std({ color: "#b98a6e", roughness: 0.95 }),

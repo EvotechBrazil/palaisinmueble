@@ -51,32 +51,23 @@ heavy ffmpeg -i images/ORIGINAL.mp4 -c:v libx264 -preset slow -crf 21 -pix_fmt y
 O poster de cada vídeo é o primeiro quadro, em `public/brand/poster-*.jpg`.
 
 A fachada parada, usada quando o movimento está reduzido, usa `fachada-shaft.jpg`.
-O arquivo `fachada.jpg` guarda a referência original.
+O pôster `poster-fachada.jpg` mostra o nome PALAIS TOWER nos dois letreiros e serve de referência para a visita.
 
 ## As plantas em 3D
 
-Depois da descida da torre, a parte "As plantas em 3D" tem três tours comandados pelo scroll: residência de 3 quartos, escritório e garagem.
+A galeria em `/#plantas` reúne residência, escritório, garagem, entrada e lazer. Os títulos, as legendas, as vistas e os filmes ficam em `src/content/visitas.ts`. As imagens continuam disponíveis em navegadores com movimento reduzido ou sem WebGL.
 
-- Cada tour começa na maquete vista de cima, em perspectiva. A câmera entra pela porta e percorre os ambientes sem atravessar paredes. A curva de suavização faz a câmera desacelerar em cada ambiente.
-- Uma frase por ambiente aparece embaixo. À esquerda, a lista dos ambientes marca onde a pessoa está. Embaixo, uma linha mostra o progresso.
-- O tour da residência abre com `public/film/planta3d-apartamento.mp4`: os 7 primeiros segundos do vídeo do Grok (`images/planta3d-apartamento-revisar.mp4`), invertidos. Invertido, o vídeo termina no mesmo quadro da maquete 3D e se dissolve nela. Depois do 7º segundo, o vídeo do Grok deforma a cozinha, por isso esse trecho não entra.
-- Os vídeos do Grok da garagem e do escritório não entram no site. O do escritório muda a planta a partir de 3 s. O da garagem mostra carros com cara de marca conhecida e letras no capô.
-- "Ver planta e detalhes" abre a planta vista de cima, gerada da própria cena 3D, e a lista dos ambientes. A planta não mostra medidas.
-- Os pontos de câmera ficam em `tour` em cada arquivo de `src/three/scenes/`. As frases e os "t" de cada ambiente ficam em `src/content/interiors.ts`. Os dois precisam andar juntos.
-- O 3D de cada tour só é montado perto da tela e é desmontado longe dela.
-- Sem WebGL ou com movimento reduzido, a parte não aparece.
-- As imagens da maquete para o Grok ficam em `images/referencias-3d/`. Os prompts ficam em `docs/prompts-grok-imagine.md`.
+A residência aprovada abre em `/residencia/`. A página alterna entre a perspectiva de acabamento, o corte do modelo e a planta interativa. Os seis pontos ligam entrada, cozinha, jantar, suíte, estar e varanda. A visita baixa o modelo GLB e a iluminação HDR quando o visitante escolhe percorrer o imóvel. O original editável está na pasta vizinha `Palais - estudo residencial/modelo/Residência.blend`.
+
+O hall, o lazer, o escritório e a garagem abrem páginas próprias em `/visita/?ambiente=entrada|lazer|escritorio|garagem`. Cada página usa o mesmo componente de visita da residência. A planta seleciona uma perspectiva. Dentro do modelo, a rolagem percorre as paradas e o arraste gira a câmera, inclusive para o teto. As posições e as lentes das câmeras ficam em `visita/ambientes.json`. Os originais editáveis ficam em `images/estudos-blender/visitas/` e os modelos e perspectivas publicados em `public/estudos/visitas/`. Os filmes da entrada e do lazer também ficam disponíveis com controles de reprodução.
+
+A orientação de percurso veio do acervo local `mestres-ai`, no projeto `imob IA` do SSD. As principais referências foram o guia Site de 10K e o prompt de site 3D do guia Site de 30K. A perspectiva de acabamento é identificada separadamente das vistas geradas do modelo.
+
+As poltronas, as ferramentas de oficina, as plantas, os materiais e os mapas de iluminação usam recursos CC0 da [Poly Haven](https://polyhaven.com/license). A garagem reúne a Ferrari 458 Italia de vicent091036, o Range Rover Sport 2018 de diw3d e o Porsche 911 Carrera 4S de Lionsharp Studios. Os créditos e as condições da adaptação ficam na própria visita.
 
 ## Explorar em 3D
 
-Os ambientes Torre, Residências, Reuniões e Garagem têm o botão "Explorar em 3D".
-Ele abre uma cena 3D em tempo real (Three.js, React Three Fiber), carregada só no clique.
-
-- As cenas ficam em `src/three/scenes/`. Cada uma declara os pontos de vista (`views`).
-- Os materiais e as texturas são gerados em código, em `src/three/materials.ts`. A cena não baixa nenhuma imagem.
-- A torre tem 22 andares, contados na fachada de estudo. Os interiores seguem as plantas genéricas de 26/11. Nenhuma medida vem de projeto.
-- Em desenvolvimento, `/?still=apartamento:sala` mostra uma vista sem interface. Serve para gerar a imagem de partida de um vídeo no Grok.
-- Sem WebGL, o botão não aparece. A página continua com os vídeos.
+O filme de abertura mantém os seis capítulos e a navegação direta entre eles. Torre abre a visita exterior em `/visita/?ambiente=torre`. A elevação seleciona as vistas da rua, dos arcos e do coroamento. O arraste gira em torno do modelo Blender da fachada. Entrada, Lazer, Reuniões, Garagem e Residências abrem a página do ambiente selecionado. As vistas e proporções são ilustrativas.
 
 ## Som
 

@@ -1,4 +1,4 @@
-import { Suspense, useMemo, useRef, type MutableRefObject } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { scenes } from "./scenes";
@@ -7,7 +7,7 @@ import { CeilingToggle, Effects, fitFov, Lighting, SoftShadows } from "./stage";
 
 type TourCanvasProps = {
   scene: SceneId;
-  progress: MutableRefObject<number>;
+  progress: number;
   running: boolean;
   onReady?: () => void;
 };
@@ -21,10 +21,9 @@ export default function TourCanvas({ scene, progress, running, onReady }: TourCa
     <Canvas
       shadows
       dpr={[1, 1.6]}
-      frameloop={running ? "always" : "never"}
+      frameloop={running ? "demand" : "never"}
       camera={{ fov: 40, near: 0.05, far: 3000, position: tour[0].pos }}
       gl={{ antialias: false, powerPreference: "high-performance" }}
-      onCreated={() => window.setTimeout(() => onReady?.(), 300)}
     >
       <color attach="background" args={["#0d0f14"]} />
       <Suspense fallback={null}>
@@ -32,20 +31,28 @@ export default function TourCanvas({ scene, progress, running, onReady }: TourCa
         <Lighting exterior={false} />
         <spec.Component />
         <CeilingToggle enabled />
-        <TourRig tour={tour} progress={progress} />
+        <TourRig tour={tour} progress={progress} running={running} />
         <Effects exterior={false} light />
+        <TourReady onReady={onReady} />
       </Suspense>
     </Canvas>
   );
+}
+
+function TourReady({ onReady }: { onReady?: () => void }) {
+  useEffect(() => { onReady?.(); }, [onReady]);
+  return null;
 }
 
 function smooth(value: number) {
   return value * value * (3 - 2 * value);
 }
 
-function TourRig({ tour, progress }: { tour: TourKey[]; progress: MutableRefObject<number> }) {
+function TourRig({ tour, progress, running }: { tour: TourKey[]; progress: number; running: boolean }) {
   const camera = useThree((state) => state.camera) as THREE.PerspectiveCamera;
   const size = useThree((state) => state.size);
+  const invalidate = useThree((state) => state.invalidate);
+  useEffect(() => { if (running) invalidate(); }, [progress, running, invalidate]);
   const curves = useMemo(
     () => ({
       pos: new THREE.CatmullRomCurve3(tour.map((key) => new THREE.Vector3(...key.pos)), false, "centripetal"),
@@ -53,12 +60,10 @@ function TourRig({ tour, progress }: { tour: TourKey[]; progress: MutableRefObje
     }),
     [tour],
   );
-  const current = useRef<{ pos: THREE.Vector3; look: THREE.Vector3 } | null>(null);
-  const targetPos = useMemo(() => new THREE.Vector3(), []);
   const targetLook = useMemo(() => new THREE.Vector3(), []);
 
-  useFrame((_, delta) => {
-    const p = Math.min(1, Math.max(0, progress.current));
+  useFrame(() => {
+    const p = Math.min(1, Math.max(0, progress));
     let index = 0;
     while (index < tour.length - 2 && p > tour[index + 1].t) index += 1;
     const a = tour[index];
@@ -66,22 +71,11 @@ function TourRig({ tour, progress }: { tour: TourKey[]; progress: MutableRefObje
     // A curva de suavização zera a velocidade em cada ponto: a câmera desacelera nos ambientes.
     const local = smooth(Math.min(1, Math.max(0, (p - a.t) / Math.max(0.0001, b.t - a.t))));
     const u = (index + local) / (tour.length - 1);
-    curves.pos.getPoint(u, targetPos);
+    curves.pos.getPoint(u, camera.position);
     curves.look.getPoint(u, targetLook);
+    camera.lookAt(targetLook);
 
-    if (!current.current) {
-      current.current = { pos: targetPos.clone(), look: targetLook.clone() };
-    } else {
-      const k = 1 - Math.exp(-Math.min(delta, 0.1) * 6);
-      current.current.pos.lerp(targetPos, k);
-      current.current.look.lerp(targetLook, k);
-    }
-
-    camera.position.copy(current.current.pos);
-    camera.lookAt(current.current.look);
-
-    // Lente: aberta perto do chão (dentro dos cômodos), fechada na vista de cima.
-    const eye = 1 - smooth(Math.min(1, Math.max(0, (current.current.pos.y - 2.2) / 4)));
+    const eye = 1 - smooth(Math.min(1, Math.max(0, (camera.position.y - 2.2) / 4)));
     const aspect = size.width / Math.max(1, size.height);
     const eyeFov = fitFov(aspect, 78, 54);
     const topFov = fitFov(aspect, 44, 34);

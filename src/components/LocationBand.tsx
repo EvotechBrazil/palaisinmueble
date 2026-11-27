@@ -2,9 +2,9 @@ import { brand, places } from "../content/tower";
 
 export function LocationBand() {
   return (
-    <section className="location" aria-labelledby="localizacao">
-      <h2 id="localizacao">Localização</h2>
-      <img src={brand.map} alt={brand.mapAlt} />
+    <section id="localizacao" className="location" aria-labelledby="cidade">
+      <div className="city-heading"><p>Localização</p><h2 id="cidade">Ciudad del Este</h2></div>
+      <img loading="lazy" src={brand.map} alt={brand.mapAlt} />
       <div className="places">
         {places.map((place) => (
           <article key={place.name}>

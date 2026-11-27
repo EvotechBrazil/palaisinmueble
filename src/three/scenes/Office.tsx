@@ -1,6 +1,6 @@
+import { Mobiliario } from "../Mobiliario";
 import { palette } from "../materials";
 import {
-  Armchair,
   Backdrop,
   Bx,
   Chair,
@@ -145,10 +145,7 @@ function Office() {
       <Bx x={[3.35, 5.45]} y={[1.05, 1.09]} z={[4.45, 5.2]} m={pal.walnut} />
       <Monitor p={[4.0, 1.09, 4.75]} r={180} />
       <TaskChair p={[4.4, 0, 4.15]} m={pal.leather} />
-      <Armchair p={[3.3, 0, 6.35]} r={180} />
-      <Armchair p={[4.7, 0, 6.35]} r={180} />
       <TableRound p={[4.0, 0, 6.3]} r={0.25} h={0.45} top={pal.marble} base={pal.brass} />
-      <Plant p={[2.75, 0, 6.85]} h={1.5} s={1.1} />
       <Plant p={[5.6, 1.09, 4.75]} h={0.3} s={0.35} light />
 
       {/* Sala de reunião: divisórias de vidro */}
@@ -156,25 +153,26 @@ function Office() {
       <Bx x={[6.37, 6.43]} y={[2.2, H]} z={[2.3, 3.3]} m={pal.glass} cast={false} />
       <Wall along="x" at={3.4} span={[6.4, W]} h={H} m={pal.walnut} />
       <TableOval p={[8.0, 0, 1.7]} w={2.1} d={1.1} />
+      <Mobiliario arquivo="escritorio-mobiliario" />
+      <Pendant p={[8.0, 1.95, 1.7]} r={0.6} />
       {[7.45, 8.0, 8.55].map((x) => (
         <group key={x}>
-          <Chair p={[x, 0, 0.85]} r={0} m={pal.leather} legs={pal.blackMatte} />
-          <Chair p={[x, 0, 2.55]} r={180} m={pal.leather} legs={pal.blackMatte} />
+          {[1.39, 2.01].map((z) => (
+            <group key={z}>
+              <Bx x={[x - 0.105, x + 0.105]} y={[0.762, 0.773]} z={[z - 0.073, z + 0.073]} m={pal.leather} />
+              <Bx x={[x - 0.099, x + 0.099]} y={[0.774, 0.780]} z={[z - 0.069, z + 0.069]} m={pal.porcelain} />
+              <Bx x={[x + 0.12, x + 0.126]} y={[0.766, 0.772]} z={[z - 0.061, z + 0.061]} m={pal.brass} />
+            </group>
+          ))}
         </group>
       ))}
-      <Chair p={[6.75, 0, 1.7]} r={90} m={pal.leather} legs={pal.blackMatte} />
-      <Chair p={[9.25, 0, 1.7]} r={-90} m={pal.leather} legs={pal.blackMatte} />
-      <Pendant p={[8.0, 1.95, 1.7]} r={0.6} />
       <Plant p={[8.0, 0.75, 1.7]} h={0.2} s={0.35} light />
-      <Plant p={[9.25, 0, 0.35]} h={1.4} s={0.9} />
 
       {/* Sala executiva */}
       <Wall along="z" at={6.4} span={[3.4, D]} h={H} holes={[{ from: 4.0, to: 4.9, kind: "door", leaf: 1 }]} />
       <TableRect p={[8.0, 0, 5.0]} w={1.8} d={0.85} top={pal.walnut} legs={pal.walnut} />
       <Bx x={[7.2, 8.8]} y={[0, 0.7]} z={[5.3, 5.35]} m={pal.walnut} />
       <TaskChair p={[8.0, 0, 4.25]} m={pal.leather} />
-      <Armchair p={[7.5, 0, 5.95]} r={180} />
-      <Armchair p={[8.5, 0, 5.95]} r={180} />
       <Bx x={[7.0, 9.0]} y={[0.1, 2.3]} z={[3.46, 3.5]} m={pal.walnut} />
       <Bx x={[6.96, 7.0]} y={[0, 2.3]} z={[3.46, 3.8]} m={pal.walnut} />
       <Bx x={[9.0, 9.04]} y={[0, 2.3]} z={[3.46, 3.8]} m={pal.walnut} />
@@ -186,7 +184,6 @@ function Office() {
       ))}
       <Plant p={[7.4, 1.33, 3.62]} h={0.25} s={0.3} light />
       <Bx x={[8.2, 8.6]} y={[0.73, 1.03]} z={[3.55, 3.75]} m={pal.potLight} />
-      <Plant p={[9.25, 0, 6.85]} h={1.3} s={0.85} />
 
       {/* Luz */}
       <hemisphereLight args={["#ffe9cf", "#3a2a1c", 0.4]} />
@@ -209,12 +206,16 @@ export const office: SceneSpec = {
   plan: { center: [4.8, 3.6], size: [10.2, 7.8] },
   tour: [
     { t: 0, pos: [13.5, 13, 14.5], look: [4.8, 0, 3.2] },
-    { t: 0.2, pos: [5.9, 1.6, 9.2], look: [5.0, 1.2, 4.6] },
-    { t: 0.38, pos: [5.95, 1.6, 6.0], look: [3.8, 1.0, 4.7] },
-    { t: 0.56, pos: [6.1, 1.6, 2.8], look: [3.6, 0.9, 1.4] },
-    { t: 0.76, pos: [7.05, 1.6, 2.8], look: [8.4, 0.85, 1.3] },
-    { t: 0.88, pos: [7.4, 6.5, 6.0], look: [7.0, 0, 3.0] },
-    { t: 1, pos: [-3.5, 12, 13], look: [4.8, 0, 3.2] },
+    { t: .10, pos: [5.92, 1.6, 9.05], look: [5.91, 1.38, 5.7] },
+    { t: .18, pos: [5.94, 1.55, 6.76], look: [4.15, 1.05, 4.55] },
+    { t: .35, pos: [6.04, 1.6, 3.75], look: [4.81, 1.05, 1.62] },
+    { t: .50, pos: [6.08, 1.58, 2.86], look: [3.70, 1.00, 1.45] },
+    { t: .70, pos: [6.69, 1.49, 3.04], look: [8.19, 1.15, 1.36] },
+    { t: .77, pos: [6.05, 1.55, 2.85], look: [5.97, 1.32, 5.62] },
+    { t: .84, pos: [5.96, 1.57, 5.35], look: [5.92, 1.34, 7.31] },
+    { t: .89, pos: [5.92, 1.57, 7.1], look: [5.91, 1.35, 8.65] },
+    { t: .93, pos: [5.92, 1.60, 9.0], look: [5.04, 1.1, 5.3] },
+    { t: 1, pos: [13.5, 13, 14.5], look: [4.8, 0, 3.2] },
   ],
   views: [
     { id: "geral", name: "Vista geral", pos: [13.5, 13, 14.5], look: [4.8, 0, 3.2] },

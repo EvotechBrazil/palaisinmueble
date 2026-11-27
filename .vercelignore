@@ -7,3 +7,6 @@ graphify-out/
 server/
 references/
 .playwright-mcp/
+.env*
+.agents/
+scripts/

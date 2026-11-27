@@ -26,23 +26,18 @@ export default function Explorer({ scene, onClose, still }: ExplorerProps) {
   useEffect(() => {
     if (still) return;
     closeRef.current?.focus();
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose?.();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+
   }, [onClose, still]);
 
   return (
     <div
       className={still ? "explorer explorer-still" : "explorer"}
-      role={still ? undefined : "dialog"}
-      aria-modal={still ? undefined : true}
       aria-label={`${spec.title} em 3D`}
     >
       <Canvas
         shadows
-        dpr={still ? 2 : [1, 1.75]}
+        frameloop={still ? "always" : "demand"}
+        dpr={still ? 2 : [1, 1.5]}
         camera={{ fov: 50, near: 0.05, far: 3000, position: firstView.pos }}
         gl={{ antialias: false, preserveDrawingBuffer: Boolean(still), powerPreference: "high-performance" }}
       >
@@ -125,7 +120,7 @@ function SceneContent({
       <Scene />
       <Rig spec={spec} view={view} onVeil={onVeil} still={still} />
       <CeilingToggle enabled={!spec.exterior} />
-      <Effects exterior={Boolean(spec.exterior)} />
+      <Effects exterior={Boolean(spec.exterior)} light={!still} />
     </>
   );
 }
@@ -204,8 +199,9 @@ function Rig({ spec, view, onVeil, still }: { spec: SceneSpec; view: View; onVei
       ty = py + direction.y;
       tz = pz + direction.z;
     }
-    void control.zoomTo(1, !still);
-    if (!from || still) {
+    const animate = !still && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    void control.zoomTo(1, animate);
+    if (!from || !animate) {
       void control.setLookAt(px, py, pz, tx, ty, tz, false);
       return;
     }
@@ -218,6 +214,7 @@ function Rig({ spec, view, onVeil, still }: { spec: SceneSpec; view: View; onVei
       }, 260);
       return () => window.clearTimeout(id);
     }
+    onVeil(false);
     void control.setLookAt(px, py, pz, tx, ty, tz, true);
     return undefined;
   }, [configure, onVeil, spec, still, view]);

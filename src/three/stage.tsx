@@ -42,7 +42,7 @@ export function CeilingToggle({ enabled }: { enabled: boolean }) {
   useEffect(() => {
     const found: THREE.Object3D[] = [];
     scene.traverse((object) => {
-      if (object.name === "ceiling") found.push(object);
+      if (object.name === "ceiling" || (object instanceof THREE.Mesh && object.material.name?.startsWith("Forro da garagem"))) found.push(object);
     });
     ceilings.current = found;
   }, [scene]);

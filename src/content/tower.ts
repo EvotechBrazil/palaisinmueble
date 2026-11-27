@@ -37,7 +37,7 @@ export const brand = {
     "Estudo da fachada da Palais Tower ao anoitecer, com arcos no térreo e luz quente no coroamento.",
   map: "/brand/mapa.jpg",
   mapAlt:
-    "Mapa do terreno indicado para a Palais, junto ao Lago da República, à Ponte da Amizade e ao Shopping China.",
+    "Mapa do terreno indicado para a Palais, com a Ponte da Amizade e o Shopping China como referências.",
 };
 
 export const floors: Floor[] = [
@@ -56,6 +56,7 @@ export const floors: Floor[] = [
   },
   {
     id: "terreo",
+    scene: "entrada",
     name: "Entrada",
     from: 0.14,
     to: 0.28,
@@ -81,6 +82,7 @@ export const floors: Floor[] = [
   },
   {
     id: "lazer",
+    scene: "lazer",
     name: "Lazer",
     from: 0.52,
     to: 0.67,
@@ -121,22 +123,18 @@ export const floors: Floor[] = [
 
 export const places = [
   {
-    name: "Lago da República",
-    note: "O mapa entregue coloca o terreno junto ao lago.",
-  },
-  {
     name: "Ponte da Amizade",
-    note: "A ponte aparece ao norte do terreno, no mesmo mapa.",
+    note: "A travessia liga Ciudad del Este a Foz do Iguaçu.",
   },
   {
     name: "Shopping China",
-    note: "O shopping aparece ao lado do terreno, no mesmo mapa.",
+    note: "Referência de compras próxima ao terreno indicado.",
   },
 ];
 
 export const requestCopy = {
   title: "Pedir a apresentação",
-  text: "Deixe nome e contato. O pedido fica registrado nesta máquina, até existir um canal oficial.",
+  text: "Informe seu nome e um contato. Nesta versão, o pedido fica registrado localmente.",
   nome: "Nome",
   contato: "E-mail ou telefone",
   mensagem: "Mensagem",

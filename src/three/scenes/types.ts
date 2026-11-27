@@ -1,7 +1,7 @@
 import type { ComponentType } from "react";
 import type { V3 } from "../kit";
 
-export type SceneId = "torre" | "apartamento" | "escritorio" | "garagem";
+export type SceneId = "torre" | "apartamento" | "escritorio" | "garagem" | "entrada" | "lazer";
 
 export type View = {
   id: string;

@@ -1,0 +1,132 @@
+{
+  "escritorio": {
+    "title": "Escritório e sala de reunião",
+    "label": "escritório",
+    "reference": "/brand/poster-reuniao-e1.jpg",
+    "distribution": "A recepção dá acesso à área de trabalho. Uma passagem lateral leva até a mesa de oito lugares, junto à janela.",
+    "bounds": [9.6, 7.2],
+    "lights": [
+      [4.4, 5.6, 17],
+      [4.6, 1.8, 16],
+      [8, 1.7, 17],
+      [8, 5.2, 12]
+    ],
+    "stops": [
+      ["recepcao", "Recepção", "O tampo de nogueira acompanha o balcão de pedra.", [5.94, -6.83, 1.54], [4.14, -4.6, 1.15], 22],
+      ["trabalho", "Área de trabalho", "As bancadas ficam junto à janela. A maçã da Apple aparece no centro de cada tela.", [6.23, -3.15, 1.47], [5.55, -2.22, 1.13], 21],
+      ["reuniao", "Sala de reunião", "As cadeiras giratórias acompanham a mesa oval. Cada lugar tem uma prancheta com desenho e lápis.", [6.7, -3.06, 1.48], [8.16, -1.48, 1.13], 21],
+      ["mesa", "Desenhos sobre a mesa", "A presilha prende a prancha de arquitetura sobre a base de couro. Ao lado ficam o lápis e a caneta.", [7.26, -2.28, 1.2], [7.5, -1.97, 0.78], 29]
+    ],
+    "waypoints": [
+      [0.5, [5.98, -4.2, 1.54], [5.9, -2.5, 1.44]]
+    ]
+  },
+  "garagem": {
+    "title": "Garagem de três vagas",
+    "label": "garagem",
+    "reference": "/brand/poster-garagem-g1.jpg",
+    "distribution": "A circulação passa diante das três vagas. A oficina ocupa a lateral esquerda e o canto de apoio fica do outro lado.",
+    "bounds": [11, 8.8],
+    "lights": [
+      [2.9, 3.5, 24],
+      [5.5, 3.8, 24],
+      [8.1, 3.5, 24],
+      [1.2, 3.5, 9]
+    ],
+    "stops": [
+      ["vagas", "Vagas", "O Range Rover Sport ocupa a vaga central, entre a Ferrari e o Porsche. A luz do teto se reflete no capô.", [5.05, -8.89, 1.46], [5.46, -1.94, 1.2], 19],
+      ["carros", "Detalhes dos veículos", "A vista lateral permite observar os aros, os bancos e o acabamento dos vidros.", [4.01, -5.86, 1.23], [2.89, -3.94, 0.82], 24],
+      ["oficina", "Oficina", "A bancada reúne alicate, catraca e chaves de boca. O painel mantém as ferramentas ao alcance.", [1.58, -4.86, 1.53], [0.32, -3.4, 1.08], 23],
+      ["gravura", "Gravura automotiva", "O quadro emoldurado marca a passagem entre o canto de apoio e as vagas.", [9.06, -4.74, 1.69], [10.32, -4.40, 1.72], 27]
+    ],
+    "waypoints": [
+      [1.45, [2.35, -5.84, 1.48], [0.45, -3.68, 1.12]],
+      [1.72, [1.56, -5.49, 1.5], [0.45, -3.6, 1.12]],
+      [2.22, [1.6, -5.88, 1.55], [4.2, -4.9, 1.3]],
+      [2.61, [5.38, -6.27, 1.55], [8.5, -4.65, 1.3]],
+      [2.83, [9.36, -6.08, 1.6], [10.32, -4.40, 1.72]],
+      [2.93, [9.38, -5.25, 1.65], [10.32, -4.40, 1.72]]
+    ]
+  },
+  "entrada": {
+    "title": "Hall de entrada",
+    "label": "hall",
+    "reference": "/brand/estudio-terreo.jpg",
+    "distribution": "O eixo central passa pelos arcos. A recepção ocupa uma lateral e os assentos de espera ficam junto às janelas.",
+    "bounds": [10, 15],
+    "lights": [
+      [5, 2.5, 85],
+      [5, 7.5, 85],
+      [5, 12.5, 85]
+    ],
+    "lightHeight": 5.6,
+    "stops": [
+      ["portal", "Portal de entrada", "As duas folhas de vidro se abrem no centro para dar acesso ao hall.", [5, -18.2, 1.61], [5, -9.7, 1.82], 21],
+      ["galeria", "Galeria de arcos", "A luz percorre a pedra entre os arcos e revela o pé-direito do hall.", [4.1, -13.3, 1.61], [5.4, -4.4, 2.52], 22],
+      ["recepcao", "Recepção", "O balcão em pedra recebe o visitante sob a luz das janelas.", [5.85, -8.14, 1.54], [8.04, -5.7, 1.25], 24],
+      ["espera", "Sala de espera", "As poltronas em madeira e couro se voltam para as mesas de apoio.", [3.88, -5.89, 1.52], [1.64, -4.65, 0.9], 23]
+    ],
+    "waypoints": [
+      [0.48, [5, -14.84, 1.61], [5, -8, 1.73]],
+      [0.7, [5, -14.16, 1.61], [4, -8, 1.75]]
+    ],
+    "door": [5, 14.9],
+    "planPoints": {
+      "portal": [5, -14.88]
+    },
+    "initial": 1
+  },
+  "lazer": {
+    "title": "Salão de lazer",
+    "label": "salão de lazer",
+    "reference": "/brand/estudio-lazer.jpg",
+    "distribution": "A piscina acompanha os arcos centrais. O percurso segue sempre pela borda seca e passa pelas poltronas junto às janelas.",
+    "bounds": [10, 15],
+    "lights": [
+      [5, 2.5, 80],
+      [5, 7.5, 80],
+      [5, 12.5, 80]
+    ],
+    "lightHeight": 5.6,
+    "stops": [
+      ["portal", "Portal de entrada", "As duas folhas de vidro se abrem no centro para dar acesso à piscina.", [5, -18.2, 1.61], [5, -9.7, 1.82], 21],
+      ["piscina", "Piscina", "A água reflete os arcos e a luz que atravessa as esquadrias.", [2.06, -13.53, 1.52], [5.65, -4.87, 2.08], 22],
+      ["repouso", "Repouso", "Poltronas de madeira e couro acompanham as pequenas mesas de apoio.", [1.98, -8.64, 1.48], [1.18, -6.8, 0.9], 23],
+      ["galeria", "Galeria", "Da extremidade da piscina, é possível olhar a cobertura e toda a sequência de arcos.", [2.02, -2.13, 1.56], [6.4, -10.32, 2.25], 21]
+    ],
+    "waypoints": [
+      [0.48, [5, -14.84, 1.61], [5, -8, 1.73]],
+      [0.7, [5, -14.16, 1.61], [4, -8, 1.75]]
+    ],
+    "door": [5, 14.9],
+    "planPoints": {
+      "portal": [5, -14.88]
+    },
+    "initial": 1
+  },
+  "torre": {
+    "title": "Exterior da Palais Tower",
+    "label": "torre",
+    "exterior": true,
+    "reference": "/brand/poster-fachada.jpg",
+    "distribution": "O acesso fica sob os três arcos do térreo. Acima do lobby, as sacadas acompanham a fachada até o coroamento. A vizinhança é ilustrativa.",
+    "bounds": [36, 36],
+    "lights": [],
+    "pins": [
+      [51, 47],
+      [49, 89],
+      [57, 82],
+      [49, 9]
+    ],
+    "stops": [
+      ["geral", "Vista geral", "A fachada vista da quadra, com as arcadas, as sacadas e o coroamento.", [49, -109, 33], [0, 0, 41], 31],
+      ["rua", "Da rua", "A calçada conduz ao acesso principal.", [9, -34, 2.1], [0, -7, 12], 23],
+      ["arcos", "Arcos", "Os frisos de bronze acompanham os arcos em pedra diante do lobby envidraçado.", [-10, -23, 3], [0, -10.5, 7.4], 25],
+      ["coroamento", "Coroamento", "As últimas sacadas terminam sob as faixas iluminadas da cobertura.", [24, -39, 89], [0, 0, 77], 31]
+    ],
+    "waypoints": [
+      [2.4, [-18, -38, 22], [0, -4, 26]],
+      [2.75, [7, -51, 60], [0, 0, 55]]
+    ]
+  }
+}

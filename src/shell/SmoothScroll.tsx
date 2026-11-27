@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { useCompactNavigation } from "./useCompactNavigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -9,13 +10,14 @@ gsap.registerPlugin(ScrollTrigger);
 const LenisContext = createContext<Lenis | null>(null);
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
+  const compact = useCompactNavigation();
   const [lenis, setLenis] = useState<Lenis | null>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce || compact) return;
 
-    const next = new Lenis({ autoRaf: false });
+    const next = new Lenis({ autoRaf: false, anchors: true });
     next.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => {
       next.raf(time * 1000);
@@ -29,7 +31,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
       next.destroy();
       setLenis(null);
     };
-  }, []);
+  }, [compact]);
 
   return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
 }
