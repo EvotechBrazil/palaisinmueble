@@ -1,5 +1,13 @@
 # Memória do Palais Tower
 
+## Dossiê imobiliário de 2 de dezembro de 2026
+
+A referência de retomada é o [relatório da pesquisa](scrapes/mercado-paraguai/2026-12-02/HANDOFF.md). O [dossiê de apresentação](pdf-out/dossie-mercado-paraguai/Dossie-Palais-Tower.pdf) reúne 130 páginas. As dez primeiras apresentam o mercado e a simulação financeira. A [planilha editável](scrapes/mercado-paraguai/2026-12-02/Mercado-e-viabilidade.xlsx) contém as 236 ofertas, os 885 itens CAPACO e as fórmulas de viabilidade. Os [pontos a confirmar](scrapes/mercado-paraguai/2026-12-02/GAP-FINAL.md) orientam a próxima atualização.
+
+A pesquisa abrange Ciudad del Este, Assunção e Hernandarias, do altíssimo padrão ao segmento C. A faixa de US$ 2.166–2.339/m² vem de três ofertas familiares em Ciudad del Este. O cenário central de US$ 2.433/m² para margem de 20% usa premissas ilustrativas. A tabela comercial do Palais depende das áreas definitivas e do orçamento real.
+
+Os dados, as fontes, os arquivos de composição e a conferência visual estão nas duas pastas acima. O arquivo de recuperação desta edição fica no disco interno do Mac em `~/Library/Application Support/Palais/Backups/Palais-Dossie-2026-12-02.zip`. O ZIP contém um manifesto SHA-256 e instruções de restauração.
+
 ## Versão publicada em 27 de novembro de 2026
 
 A versão do site com Montserrat corresponde ao commit `48c4749`. A Vercel publica a branch `main` do repositório [EvotechBrazil/palaisinmueble](https://github.com/EvotechBrazil/palaisinmueble). O endereço de produção é [palaisinmueble.vercel.app](https://palaisinmueble.vercel.app).

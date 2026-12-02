@@ -10,3 +10,6 @@ references/
 .env*
 .agents/
 scripts/
+# Pesquisa de mercado e apresentação interna do Palais.
+scrapes/mercado-paraguai/
+pdf-out/dossie-mercado-paraguai/
