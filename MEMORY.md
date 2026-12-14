@@ -1,5 +1,19 @@
 # Memória do Palais Tower
 
+## Próxima retomada: números reais da viabilidade
+
+Em 14 de dezembro de 2026, o responsável pelo projeto pediu os números reais do empreendimento e está esperando a resposta. Quando eles chegarem, comece por esta tarefa:
+
+1. Preencha a coluna azul da aba **Viabilidade** da [planilha](scrapes/mercado-paraguai/2026-12-02/Mercado-e-viabilidade.xlsx) com o custo do terreno, a área construída, a área vendável, o orçamento da obra, o cronograma de recebimentos, os tributos e a margem desejada.
+2. Recalcule o preço médio necessário por m² vendável. O cenário ilustrativo de US$ 850/m² de obra exige US$ 2.433/m² para margem de 20%.
+3. Compare o resultado com as três ofertas familiares de Ciudad del Este, que pedem US$ 2.166–2.339/m².
+4. Monte a tabela de preços por andar, vista, tipologia e vagas, mantendo a receita total necessária.
+5. Atualize o [relatório](scrapes/mercado-paraguai/2026-12-02/HANDOFF.md) e as [lacunas](scrapes/mercado-paraguai/2026-12-02/GAP-FINAL.md) com o que foi confirmado.
+
+Se algum número faltar, liste o que falta e use o valor ilustrativo da planilha apenas como hipótese identificada.
+
+As pastas `pdf-out/` e `scrapes/` ficam fora do git (commit `1204517`). Elas existem no SSD, e a cópia de recuperação é o ZIP descrito na seção seguinte. A `main` local e a do GitHub estavam iguais nesta data.
+
 ## Dossiê imobiliário de 2 de dezembro de 2026
 
 A referência de retomada é o [relatório da pesquisa](scrapes/mercado-paraguai/2026-12-02/HANDOFF.md). O [dossiê de apresentação](pdf-out/dossie-mercado-paraguai/Dossie-Palais-Tower.pdf) reúne 130 páginas. As dez primeiras apresentam o mercado e a simulação financeira. A [planilha editável](scrapes/mercado-paraguai/2026-12-02/Mercado-e-viabilidade.xlsx) contém as 236 ofertas, os 885 itens CAPACO e as fórmulas de viabilidade. Os [pontos a confirmar](scrapes/mercado-paraguai/2026-12-02/GAP-FINAL.md) orientam a próxima atualização.
