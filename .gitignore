@@ -7,3 +7,7 @@ server/data/*.jsonl
 .vercel
 palais-*.png
 .env*
+
+# Dossiê de mercado: cópia de recuperação em ~/Library/Application Support/Palais/Backups
+pdf-out/
+scrapes/
