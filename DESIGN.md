@@ -77,3 +77,11 @@ O botão Música toca ou pausa “Luz na varanda”, bossa nova instrumental ori
 ## Pedido
 
 O formulário envia `POST /api/apresentacao`. Na Vercel, cada pedido fica em `apresentacoes/` no armazenamento privado `palais-pedidos`. No Mac, o servidor grava em `server/data/apresentacoes.jsonl`. O formulário recebe o protocolo e a data após a gravação.
+
+## Um dia na torre
+
+Na abertura, a rolagem percorre o exterior do amanhecer ao anoitecer e continua no filme do hall. O botão **Ver um dia na torre** reproduz o mesmo percurso no computador ou no celular. Ao término da reprodução, abre a visita existente da entrada. O visitante também pode pausar, fechar ou entrar diretamente no hall.
+
+O filme usa a fachada e o entorno ilustrativo de `images/estudos-blender/visitas/torre.blend`. O roteiro de câmera e de luz está em `scripts/render-tower-day.py`. O sol descreve um arco ilustrativo. A orientação geográfica e a data de referência poderão ser ajustadas quando chegarem os dados do terreno. A câmera passa da vista geral para a lateral das sacadas e chega ao arco central à altura da calçada. O céu, o sol e os materiais emissivos variam ao longo do mesmo movimento.
+
+O Blender amostra 72 posições ao longo da trajetória de 144 quadros. A interpolação de movimento produz o filme a 30 quadros por segundo. Para conferir as quatro fases antes da sequência completa, passe `proof` depois do diretório de saída e use uma pasta separada. O arquivo de reprodução é `public/film/torre-do-amanhecer-ao-anoitecer.mp4`.

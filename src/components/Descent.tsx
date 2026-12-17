@@ -1,6 +1,7 @@
+import { TowerDayFilm } from "./TowerDayFilm";
 import { enderecoDaVisita } from "../content/visitas";
 import { useEffect, useRef, type RefObject } from "react";
-import { brand, type Floor } from "../content/tower";
+import { brand, towerDawnPoster, type Floor } from "../content/tower";
 
 type DescentProps = {
   visible: boolean;
@@ -19,6 +20,7 @@ export function Descent({ visible, progress, floor, floors, reduced, onSeek, sta
         <header className="opening opening-static">
           <h1>{brand.name}</h1>
           <p>{brand.place}</p>
+          <TowerDayFilm />
         </header>
         <div className="stack">
           {floors.map((item) => (
@@ -58,6 +60,7 @@ export function Descent({ visible, progress, floor, floors, reduced, onSeek, sta
         <div className="tower-opening">
           <p>Ciudad del Este <span>/</span> Paraguai</p>
           <h1>Palais<br /><em>Tower</em></h1>
+          <TowerDayFilm />
           <a className="film-link" href="#plantas">Visitar os ambientes <span aria-hidden="true">↗</span></a>
         </div>
       ) : null}
@@ -79,11 +82,15 @@ export function Descent({ visible, progress, floor, floors, reduced, onSeek, sta
 
 function layerAlpha(progress: number, item: Floor, index: number, total: number) {
   const fade = 0.04;
-  const fadeInStart = index === 0 ? -1 : item.from - fade;
-  const fadeInEnd = index === 0 ? item.from : item.from + fade;
+  // O hall começa a aparecer quando a câmera alcança os arcos.
+  const entranceBlend = 0.009;
+  const fadeIn = item.id === "terreo" ? entranceBlend : fade;
+  const fadeOut = item.id === "coroa" ? entranceBlend : fade;
+  const fadeInStart = index === 0 ? -1 : item.from - fadeIn;
+  const fadeInEnd = index === 0 ? item.from : item.from + fadeIn;
   if (index === total - 1 && progress >= item.from + fade) return 1;
-  const fadeOutStart = item.to - fade;
-  const fadeOutEnd = index === total - 1 ? item.to : item.to + fade;
+  const fadeOutStart = item.to - fadeOut;
+  const fadeOutEnd = index === total - 1 ? item.to : item.to + fadeOut;
   if (progress <= fadeInStart || progress >= fadeOutEnd) return 0;
   if (progress < fadeInEnd) return (progress - fadeInStart) / Math.max(0.001, fadeInEnd - fadeInStart);
   if (progress > fadeOutStart) return (fadeOutEnd - progress) / Math.max(0.001, fadeOutEnd - fadeOutStart);
@@ -91,6 +98,7 @@ function layerAlpha(progress: number, item: Floor, index: number, total: number)
 }
 
 function FilmStack({ progress, floors }: { progress: number; floors: Floor[] }) {
+  const coverBlend = 0.012;
   if (progress === 0) {
     return (
       <picture>
@@ -102,11 +110,12 @@ function FilmStack({ progress, floors }: { progress: number; floors: Floor[] }) 
 
   return (
     <>
+      {progress < coverBlend && <img className="facade" src="/brand/capa-desktop.avif" alt="" />}
       {floors.map((item, index) =>
         item.video && progress >= item.from - 0.05 && progress <= item.to + 0.04 ? (
           <FilmLayer key={item.id} floor={item} src={item.video}
             position={Math.max(0, Math.min(1, (progress - item.from) / (item.to - item.from)))}
-            opacity={layerAlpha(progress, item, index, floors.length)} />
+            opacity={layerAlpha(progress, item, index, floors.length) * (index === 0 ? Math.min(1, progress / coverBlend) : 1)} />
         ) : null,
       )}
     </>
@@ -129,7 +138,7 @@ function FilmLayer({ floor, src, position, opacity }: {
   useEffect(seek, [position]);
   return (
     <video ref={ref} className="facade film-layer" src={src} muted playsInline preload="auto"
-      poster={floor.image} style={{ opacity }} onLoadedData={seek} onSeeked={seek} />
+      poster={floor.id === "coroa" ? towerDawnPoster : floor.image} style={{ opacity }} onLoadedData={seek} onSeeked={seek} />
   );
 }
 

@@ -14,6 +14,14 @@ Se algum número faltar, liste o que falta e use o valor ilustrativo da planilha
 
 As pastas `pdf-out/` e `scrapes/` ficam fora do git (commit `1204517`). Elas existem no SSD, e a cópia de recuperação é o ZIP descrito na seção seguinte. A `main` local e a do GitHub estavam iguais nesta data.
 
+## Percurso exterior de 17 de dezembro de 2026
+
+A abertura local apresenta a torre ao amanhecer, ao meio-dia, no fim da tarde e ao anoitecer. A câmera sai da vista geral, acompanha as sacadas e chega aos arcos iluminados. No computador, a rolagem continua no filme do hall. O botão **Ver um dia na torre** também abre o percurso no celular e leva o visitante ao hall ao terminar.
+
+O filme usa o modelo existente da torre e o entorno genérico. A luz é ilustrativa. A próxima etapa externa depende das fotos reais, da posição da câmera e da orientação do terreno. O [roteiro do Blender](scripts/render-tower-day.py) e o [filme local](public/film/torre-do-amanhecer-ao-anoitecer.mp4) ficam no projeto. O processo de renderização está no [documento de design](DESIGN.md).
+
+O filme tem 9,6 segundos a 30 quadros por segundo. A versão local passou pela verificação TypeScript e pelo build. O teste no Chrome cobriu a rolagem até o hall em 1280 px, a entrada automática no hall em 390 px e a reprodução por escolha do visitante com movimento reduzido em 320 e 1280 px. Nas quatro configurações, a capa abriu antes de o navegador requisitar o filme.
+
 ## Dossiê imobiliário de 2 de dezembro de 2026
 
 A referência de retomada é o [relatório da pesquisa](scrapes/mercado-paraguai/2026-12-02/HANDOFF.md). O [dossiê de apresentação](pdf-out/dossie-mercado-paraguai/Dossie-Palais-Tower.pdf) reúne 130 páginas. As dez primeiras apresentam o mercado e a simulação financeira. A [planilha editável](scrapes/mercado-paraguai/2026-12-02/Mercado-e-viabilidade.xlsx) contém as 236 ofertas, os 885 itens CAPACO e as fórmulas de viabilidade. Os [pontos a confirmar](scrapes/mercado-paraguai/2026-12-02/GAP-FINAL.md) orientam a próxima atualização.

@@ -38,6 +38,9 @@ export const brand = {
     "Mapa do terreno indicado para a Palais, com a Ponte da Amizade e o Shopping China como referências.",
 };
 
+export const towerDawnPoster = "/brand/torre-amanhecer.webp";
+export const towerDayFilm = "/film/torre-do-amanhecer-ao-anoitecer.mp4";
+
 export const floors: Floor[] = [
   {
     id: "coroa",
@@ -46,7 +49,7 @@ export const floors: Floor[] = [
     to: 0.14,
     scene: "torre",
     study: true,
-    video: "/film/fachada2.mp4",
+    video: towerDayFilm,
     image: "/brand/poster-fachada.jpg",
     imageAlt: "Fachada da Palais Tower.",
     text: "A torre.",

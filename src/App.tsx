@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { floorAt, floors } from "./content/tower";
 import { useCompactNavigation } from "./shell/useCompactNavigation";
+import { TowerDayFilm } from "./components/TowerDayFilm";
 import { Descent } from "./components/Descent";
 import { Interiors } from "./components/Interiors";
 import { LocationBand } from "./components/LocationBand";
@@ -76,6 +77,7 @@ export function App() {
                 <p>Ciudad del Este · Paraguai</p>
                 <h1>Palais <em>Tower</em></h1>
                 <div className="cover-actions">
+                  <TowerDayFilm />
                   <a className="cover-primary" href="#plantas">Visitar os ambientes <span aria-hidden="true">↓</span></a>
                   <a href="/visita/?ambiente=torre">Explorar a torre em 3D <span aria-hidden="true">↗</span></a>
                 </div>
