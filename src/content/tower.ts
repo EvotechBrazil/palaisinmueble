@@ -38,8 +38,8 @@ export const brand = {
     "Mapa do terreno indicado para a Palais, com a Ponte da Amizade e o Shopping China como referências.",
 };
 
-export const towerDawnPoster = "/brand/torre-amanhecer.webp";
-export const towerDayFilm = "/film/torre-do-amanhecer-ao-anoitecer.mp4";
+export const towerDawnPoster = "/brand/torre-amanhecer.webp?v=2";
+export const towerDayFilm = "/film/torre-do-amanhecer-ao-anoitecer.mp4?v=2";
 
 export const floors: Floor[] = [
   {

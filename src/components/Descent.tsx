@@ -98,24 +98,17 @@ function layerAlpha(progress: number, item: Floor, index: number, total: number)
 }
 
 function FilmStack({ progress, floors }: { progress: number; floors: Floor[] }) {
-  const coverBlend = 0.012;
   if (progress === 0) {
-    return (
-      <picture>
-        <source type="image/avif" srcSet="/brand/capa-desktop.avif" />
-        <img className="facade" src={floors[0].image} alt={floors[0].imageAlt} fetchPriority="high" />
-      </picture>
-    );
+    return <img className="facade" src={towerDawnPoster} alt={floors[0].imageAlt} fetchPriority="high" />;
   }
 
   return (
     <>
-      {progress < coverBlend && <img className="facade" src="/brand/capa-desktop.avif" alt="" />}
       {floors.map((item, index) =>
         item.video && progress >= item.from - 0.05 && progress <= item.to + 0.04 ? (
           <FilmLayer key={item.id} floor={item} src={item.video}
             position={Math.max(0, Math.min(1, (progress - item.from) / (item.to - item.from)))}
-            opacity={layerAlpha(progress, item, index, floors.length) * (index === 0 ? Math.min(1, progress / coverBlend) : 1)} />
+            opacity={layerAlpha(progress, item, index, floors.length)} />
         ) : null,
       )}
     </>

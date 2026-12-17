@@ -18,9 +18,11 @@ As pastas `pdf-out/` e `scrapes/` ficam fora do git (commit `1204517`). Elas exi
 
 A abertura local apresenta a torre ao amanhecer, ao meio-dia, no fim da tarde e ao anoitecer. A câmera sai da vista geral, acompanha as sacadas e chega aos arcos iluminados. No computador, a rolagem continua no filme do hall. O botão **Ver um dia na torre** também abre o percurso no celular e leva o visitante ao hall ao terminar.
 
-O filme usa o modelo existente da torre e o entorno genérico. A luz é ilustrativa. A próxima etapa externa depende das fotos reais, da posição da câmera e da orientação do terreno. O [roteiro do Blender](scripts/render-tower-day.py) e o [filme local](public/film/torre-do-amanhecer-ao-anoitecer.mp4) ficam no projeto. O processo de renderização está no [documento de design](DESIGN.md).
+Após a revisão gravada, o filme passou a usar a [órbita original da fachada](images/fachada.mp4) em 1248 × 1664, com 20 segundos a 24 quadros por segundo. A capa e o filme começam no mesmo enquadramento. A câmera permanece fixa durante a primeira mudança de luz e depois segue até os arcos. A luz é ilustrativa. A inclusão do terreno real depende das fotos e da orientação do local.
 
-O filme tem 9,6 segundos a 30 quadros por segundo. A versão local passou pela verificação TypeScript e pelo build. O teste no Chrome cobriu a rolagem até o hall em 1280 px, a entrada automática no hall em 390 px e a reprodução por escolha do visitante com movimento reduzido em 320 e 1280 px. Nas quatro configurações, a capa abriu antes de o navegador requisitar o filme.
+O [roteiro de iluminação](scripts/grade-tower-day.py), o [filme local](public/film/torre-do-amanhecer-ao-anoitecer.mp4) e o [documento de design](DESIGN.md) permitem retomar esta versão.
+
+O teste no Chrome repetiu a rolagem de ida e volta na janela de 1440 × 682 do Jam. Também verificou a entrada automática no hall em 390 × 844 e a reprodução com movimento reduzido em 320 e 1440 px. O filme só foi requisitado depois da interação. A edição do celular tem 720 × 960 e 6,7 MB. A verificação TypeScript e o build passaram.
 
 ## Dossiê imobiliário de 2 de dezembro de 2026
 

@@ -1200,13 +1200,13 @@ dialog.explorer-modal { inset: 0; width: 100%; max-width: none; height: 100%; ma
 .tower-opening .watch-tower-day { display: flex; margin-top: 1.25rem; }
 .tower-opening .watch-tower-day + .film-link { margin-top: .35rem; }
 .tower-day-dialog {
-  width: min(90vw, calc(104dvh - 90px), 960px); max-width: 94vw;
+  width: min(94vw, calc(70.5dvh - 69px)); max-width: 94vw;
   max-height: 94dvh; padding: 0; border: 1px solid #887c66;
   background: #192019; color: #f5f1e7; margin: auto;
 }
 .tower-day-dialog::backdrop { background: #10150ffa; }
 .tower-day-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 0 14px; }
 .tower-day-toolbar button { background: transparent; border: 0; color: inherit; min-height: 44px; cursor: pointer; font: inherit; }
-.tower-day-dialog video { display: block; width: 100%; aspect-ratio: 4 / 3; background: #10150f; }
+.tower-day-dialog video { display: block; width: 100%; aspect-ratio: 3 / 4; background: #10150f; }
 .tower-day-dialog .tower-day-enter { display: flex; justify-content: space-between; align-items: center; min-height: 44px; padding: 0 14px; color: inherit; }
 body:has(.tower-day-dialog[open]) { overflow: hidden; }
