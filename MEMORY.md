@@ -16,7 +16,9 @@ As pastas `pdf-out/` e `scrapes/` ficam fora do git (commit `1204517`). Elas exi
 
 ## Percurso exterior de 17 de dezembro de 2026
 
-A abertura local apresenta a torre ao amanhecer, ao meio-dia, no fim da tarde e ao anoitecer. A câmera sai da vista geral, acompanha as sacadas e chega aos arcos iluminados. No computador, a rolagem continua no filme do hall. O botão **Ver um dia na torre** também abre o percurso no celular e leva o visitante ao hall ao terminar.
+A Vercel publicou o commit `0206c2d` da branch `main` em [palaisinmueble.vercel.app](https://palaisinmueble.vercel.app/). A conferência por SHA-256 encontrou o mesmo conteúdo no build local e no endereço público para a abertura, o JavaScript, o CSS, o pôster, os dois filmes e a página do hall.
+
+A abertura publicada apresenta a torre ao amanhecer, ao meio-dia, no fim da tarde e ao anoitecer. A câmera sai da vista geral, acompanha as sacadas e chega aos arcos iluminados. No computador, a rolagem continua no filme do hall. O botão **Ver um dia na torre** também abre o percurso no celular e leva o visitante ao hall ao terminar.
 
 Após a revisão gravada, o filme passou a usar a [órbita original da fachada](images/fachada.mp4) em 1248 × 1664, com 20 segundos a 24 quadros por segundo. A capa e o filme começam no mesmo enquadramento. A câmera permanece fixa durante a primeira mudança de luz e depois segue até os arcos. A luz é ilustrativa. A inclusão do terreno real depende das fotos e da orientação do local.
 
